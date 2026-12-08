@@ -1,0 +1,14 @@
+[build-system]
+requires = []
+build-backend = "primitives_build_backend"
+backend-path = ["."]
+
+[project]
+name = "engine-primitives-criteria"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["engine-primitives-core>=0.1.0"]
+description = "Local-first, domain-neutral criteria components"
+
+[tool.setuptools.packages.find]
+where = ["src"]

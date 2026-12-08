@@ -1,0 +1,19 @@
+[build-system]
+requires = []
+build-backend = "primitives_build_backend"
+backend-path = ["."]
+
+[project]
+name = "engine-primitives-demos"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = ["engine-primitives-core>=0.1.0", "engine-primitives-evidence>=0.1.0", "engine-primitives-temporal>=0.1.0", "engine-primitives-criteria>=0.1.0", "engine-primitives-governance>=0.1.0", "engine-primitives-composition>=0.1.0", "engine-primitives-agent>=0.1.0", "engine-primitives-relations>=0.1.0"]
+
+[project.scripts]
+engine-primitives-demo = "engine_primitives.demos.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"engine_primitives.demos" = ["fixtures/*.json"]

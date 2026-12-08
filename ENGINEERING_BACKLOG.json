@@ -1,0 +1,300 @@
+{
+  "schema_version": "1.0",
+  "items": [
+    {
+      "id": "P0-01",
+      "priority": 0,
+      "kind": "correctness",
+      "task": "Reject zero-strength support in claim eligibility.",
+      "mechanism_ids": [
+        "CRT-007"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "A zero-intensity two-group case is rejected; remove expected-failure marker."
+    },
+    {
+      "id": "P0-02",
+      "priority": 0,
+      "kind": "correctness",
+      "task": "Snapshot or freeze methodology parameters.",
+      "mechanism_ids": [
+        "FND-005"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Mutating the caller mapping cannot change a constructed profile."
+    },
+    {
+      "id": "P0-03",
+      "priority": 0,
+      "kind": "correctness",
+      "task": "Define and enforce conflicting repeated-event-ID behavior.",
+      "mechanism_ids": [
+        "STA-004"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "A conflicting payload raises a typed error or records an explicit conflict; preserve identical replay idempotence."
+    },
+    {
+      "id": "P1-01",
+      "priority": 1,
+      "kind": "foundational contract",
+      "task": "Define canonical event and evidence schemas with stable IDs.",
+      "mechanism_ids": [
+        "TMP-006",
+        "EVD-003"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Schema, missingness, and identity property tests pass."
+    },
+    {
+      "id": "P1-02",
+      "priority": 1,
+      "kind": "foundational primitive",
+      "task": "Specify a typed directed graph before traversal and coherence work.",
+      "mechanism_ids": [
+        "REL-004",
+        "REL-006",
+        "EVD-009"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Direction, edge type, cycle, and duplicate policies are explicit."
+    },
+    {
+      "id": "P1-03",
+      "priority": 1,
+      "kind": "foundational primitive",
+      "task": "Specify configurable rule tables and contextual activation.",
+      "mechanism_ids": [
+        "REL-003",
+        "REL-008"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Unknown context and conflicting rules fail or resolve by declared policy."
+    },
+    {
+      "id": "P1-04",
+      "priority": 1,
+      "kind": "contract quality",
+      "task": "Resolve missing parameter and failure contracts in the specified catalog.",
+      "mechanism_ids": [
+        "FND-001",
+        "SPA-001",
+        "FND-002",
+        "FND-003",
+        "REL-002",
+        "REL-004",
+        "REL-005",
+        "REL-006",
+        "CRT-001",
+        "EVD-001",
+        "CMP-001",
+        "TMP-001",
+        "TMP-002",
+        "TMP-004",
+        "TMP-005",
+        "TMP-006",
+        "CRT-003",
+        "EVD-002",
+        "TMP-007",
+        "TMP-008",
+        "REL-011",
+        "EVD-003",
+        "TMP-013",
+        "EVD-004",
+        "TMP-014",
+        "EVD-005",
+        "TMP-015",
+        "CRT-004",
+        "CMP-002",
+        "CMP-003",
+        "SPA-002",
+        "SPA-004",
+        "SPA-005",
+        "SPA-006",
+        "SPA-007",
+        "SPA-008",
+        "SPA-009",
+        "SPA-010",
+        "SPA-011",
+        "SPA-012",
+        "SPA-013",
+        "SPA-014",
+        "CMP-004",
+        "VIS-001",
+        "VIS-002",
+        "VIS-003",
+        "VIS-004",
+        "CMP-006",
+        "CMP-007",
+        "REL-012",
+        "REL-013",
+        "EVD-006",
+        "CMP-008",
+        "EVD-007",
+        "CRT-005",
+        "CRT-006",
+        "CMP-009",
+        "CMP-010",
+        "VAL-001",
+        "VAL-002",
+        "STA-001",
+        "STA-002",
+        "STA-003",
+        "VAL-003",
+        "VAL-004",
+        "TMP-016",
+        "TMP-018",
+        "REL-014",
+        "EVD-008",
+        "CMP-011",
+        "EVD-009",
+        "STA-005",
+        "REL-015",
+        "CMP-012",
+        "TMP-019",
+        "STA-006",
+        "EVD-010",
+        "VAL-005",
+        "TMP-020",
+        "EVD-011",
+        "EVD-012",
+        "EVD-013",
+        "EVD-014",
+        "EVD-015",
+        "CRT-009",
+        "TMP-021",
+        "FND-006",
+        "TMP-022",
+        "CMP-013",
+        "CMP-014",
+        "VIS-005",
+        "CMP-015",
+        "CMP-016",
+        "VAL-006",
+        "VAL-007",
+        "EVD-016",
+        "CRT-010",
+        "CMP-017",
+        "CMP-018"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Each promoted mechanism has a concrete schema and failure policy."
+    },
+    {
+      "id": "P2-01",
+      "priority": 2,
+      "kind": "independent candidate",
+      "task": "Evaluate deterministic cyclic scheduling.",
+      "mechanism_ids": [
+        "TMP-009"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Periodicity and interval partition properties hold on synthetic inputs."
+    },
+    {
+      "id": "P2-02",
+      "priority": 2,
+      "kind": "independent candidate",
+      "task": "Evaluate bounded score vectors with replaceable feature definitions.",
+      "mechanism_ids": [
+        "CRT-002"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Component contributions and tie policy are inspectable."
+    },
+    {
+      "id": "P2-03",
+      "priority": 2,
+      "kind": "independent candidate",
+      "task": "Evaluate diversity-constrained ranked selection.",
+      "mechanism_ids": [
+        "CRT-011"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Caps, tie order, and second-pass relaxation are tested."
+    },
+    {
+      "id": "P2-04",
+      "priority": 2,
+      "kind": "independent candidate",
+      "task": "Evaluate ordered content fallback.",
+      "mechanism_ids": [
+        "CMP-019"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Specificity precedence and exhausted fallback are explicit."
+    },
+    {
+      "id": "P2-05",
+      "priority": 2,
+      "kind": "independent candidate",
+      "task": "Evaluate recursive structured-output vocabulary inspection.",
+      "mechanism_ids": [
+        "VAL-008"
+      ],
+      "requires_mechanisms": [],
+      "can_start_independently": true,
+      "acceptance": "Nested violations are reported with paths."
+    },
+    {
+      "id": "P2-06",
+      "priority": 2,
+      "kind": "dependent candidate",
+      "task": "Evaluate hierarchical cyclic interval generation.",
+      "mechanism_ids": [
+        "TMP-010"
+      ],
+      "requires_mechanisms": [
+        "TMP-009"
+      ],
+      "can_start_independently": false,
+      "acceptance": "Nested intervals conserve parent coverage under declared rounding."
+    },
+    {
+      "id": "P2-07",
+      "priority": 2,
+      "kind": "dependent candidate",
+      "task": "Evaluate event-to-baseline joins.",
+      "mechanism_ids": [
+        "REL-010"
+      ],
+      "requires_mechanisms": [
+        "FND-004",
+        "TMP-006"
+      ],
+      "can_start_independently": false,
+      "acceptance": "Stable IDs, unmatched events, and duplicate keys have defined outcomes."
+    },
+    {
+      "id": "P2-08",
+      "priority": 2,
+      "kind": "dependent candidate",
+      "task": "Evaluate rejected-peak diagnostic traces.",
+      "mechanism_ids": [
+        "TMP-024"
+      ],
+      "requires_mechanisms": [
+        "TMP-018"
+      ],
+      "can_start_independently": false,
+      "acceptance": "Every considered peak has accepted or rejected status and reason."
+    }
+  ],
+  "priority_counts": {
+    "0": 3,
+    "1": 4,
+    "2": 8
+  },
+  "scope": "Research and hardening queue; no backlog item is implemented by this audit."
+}

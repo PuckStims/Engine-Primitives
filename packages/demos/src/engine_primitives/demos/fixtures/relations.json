@@ -1,0 +1,18 @@
+{
+  "period": 24,
+  "a": 23.5,
+  "b": 0.5,
+  "target": 1,
+  "tolerance": 0.1,
+  "nodes": [
+    "sensor_a",
+    "sensor_b",
+    "sensor_c"
+  ],
+  "edges": [
+    [
+      "sensor_a",
+      "sensor_b"
+    ]
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "claim_id": "pump_requires_inspection",
+  "observations": [
+    {
+      "id": "vibration_a",
+      "group": "vibration_sensor",
+      "polarity": 1,
+      "intensity": 0.8,
+      "confidence": 0.9,
+      "relevance": 1.0
+    },
+    {
+      "id": "vibration_repeat",
+      "group": "vibration_sensor",
+      "polarity": 1,
+      "intensity": 0.6,
+      "confidence": 0.8,
+      "relevance": 1.0
+    },
+    {
+      "id": "temperature_a",
+      "group": "thermal_sensor",
+      "polarity": 1,
+      "intensity": 0.7,
+      "confidence": 0.85,
+      "relevance": 0.9
+    },
+    {
+      "id": "operator_check",
+      "group": "operator_report",
+      "polarity": -1,
+      "intensity": 0.3,
+      "confidence": 0.7,
+      "relevance": 1.0
+    }
+  ]
+}

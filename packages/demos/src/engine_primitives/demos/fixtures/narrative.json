@@ -1,0 +1,22 @@
+{
+  "seed": 17,
+  "units": [
+    {
+      "id": "inspect",
+      "claim_id": "pump_requires_inspection",
+      "priority": 10,
+      "variants": [
+        "Schedule a pump inspection based on the independent sensor evidence.",
+        "Independent sensor evidence supports scheduling a pump inspection."
+      ]
+    },
+    {
+      "id": "unproven",
+      "claim_id": "pump_will_fail_tomorrow",
+      "priority": 5,
+      "variants": [
+        "The pump will fail tomorrow."
+      ]
+    }
+  ]
+}

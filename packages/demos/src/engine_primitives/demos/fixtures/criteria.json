@@ -1,0 +1,45 @@
+{
+  "criteria": [
+    {
+      "key": "reliability",
+      "weight": 0.6,
+      "direction": "higher"
+    },
+    {
+      "key": "cost",
+      "weight": 0.25,
+      "direction": "lower"
+    },
+    {
+      "key": "response_minutes",
+      "weight": 0.15,
+      "direction": "lower"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "service_alpha",
+      "metrics": {
+        "reliability": 0.94,
+        "cost": 120,
+        "response_minutes": 35
+      }
+    },
+    {
+      "id": "service_beta",
+      "metrics": {
+        "reliability": 0.88,
+        "cost": 80,
+        "response_minutes": 25
+      }
+    },
+    {
+      "id": "service_gamma",
+      "metrics": {
+        "reliability": 0.96,
+        "cost": 150,
+        "response_minutes": 45
+      }
+    }
+  ]
+}

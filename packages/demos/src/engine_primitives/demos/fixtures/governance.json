@@ -1,0 +1,7 @@
+{
+  "profile_name": "inspection_policy",
+  "profile_version": "1.0",
+  "minimum_independent_support": 2,
+  "minimum_support_confidence": 0.8,
+  "maximum_opposition_intensity": 0.4
+}

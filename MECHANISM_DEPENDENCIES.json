@@ -1,0 +1,649 @@
+{
+  "schema_version": "1.0",
+  "nodes": [
+    {
+      "id": "FND-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "FND-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "FND-003",
+      "maturity": "Specified"
+    },
+    {
+      "id": "FND-004",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-001",
+      "maturity": "Implemented"
+    },
+    {
+      "id": "REL-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-003",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-004",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-005",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-006",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-007",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-008",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-009",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "FND-005",
+      "maturity": "Partially implemented"
+    },
+    {
+      "id": "TMP-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-003",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-004",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-005",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "TMP-006",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-010",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-003",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-007",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-008",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-009",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-011",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-010",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-011",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-012",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-003",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-013",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-004",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-014",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-005",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-015",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-004",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-003",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "SPA-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-003",
+      "maturity": "Partially implemented"
+    },
+    {
+      "id": "SPA-004",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-005",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-006",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-007",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-008",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-009",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-010",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-011",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-012",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-013",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-014",
+      "maturity": "Specified"
+    },
+    {
+      "id": "SPA-015",
+      "maturity": "Partially implemented"
+    },
+    {
+      "id": "CMP-004",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VIS-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VIS-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VIS-003",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "VIS-004",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "CMP-005",
+      "maturity": "Partially implemented"
+    },
+    {
+      "id": "CMP-006",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-007",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-012",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-013",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-006",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-008",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-007",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "CRT-005",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "CRT-006",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "CMP-009",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "CMP-010",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VAL-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VAL-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "STA-001",
+      "maturity": "Specified"
+    },
+    {
+      "id": "STA-002",
+      "maturity": "Specified"
+    },
+    {
+      "id": "STA-003",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VAL-003",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "VAL-004",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "TMP-016",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-017",
+      "maturity": "Implemented"
+    },
+    {
+      "id": "TMP-018",
+      "maturity": "Specified"
+    },
+    {
+      "id": "STA-004",
+      "maturity": "Partially implemented"
+    },
+    {
+      "id": "REL-014",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "EVD-008",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-011",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "EVD-009",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-007",
+      "maturity": "Partially implemented"
+    },
+    {
+      "id": "STA-005",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "REL-015",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "CMP-012",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "TMP-019",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "STA-006",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "EVD-010",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "VAL-005",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "TMP-020",
+      "maturity": "Conceptual"
+    },
+    {
+      "id": "EVD-011",
+      "maturity": "Conceptual"
+    },
+    {
+      "id": "EVD-012",
+      "maturity": "Conceptual"
+    },
+    {
+      "id": "EVD-013",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-008",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-014",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-015",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-009",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-021",
+      "maturity": "Specified"
+    },
+    {
+      "id": "FND-006",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-022",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-013",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-014",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VIS-005",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-015",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-016",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VAL-006",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VAL-007",
+      "maturity": "Specified"
+    },
+    {
+      "id": "EVD-016",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-010",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-017",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-018",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CRT-011",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-019",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VAL-008",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-020",
+      "maturity": "Specified"
+    },
+    {
+      "id": "VAL-009",
+      "maturity": "Specified"
+    },
+    {
+      "id": "REL-016",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "CMP-021",
+      "maturity": "Experimental"
+    },
+    {
+      "id": "TMP-023",
+      "maturity": "Specified"
+    },
+    {
+      "id": "CMP-022",
+      "maturity": "Specified"
+    },
+    {
+      "id": "TMP-024",
+      "maturity": "Conceptual"
+    }
+  ],
+  "edges": [
+    {
+      "from": "FND-004",
+      "to": "REL-010",
+      "kind": "required",
+      "basis": "The join needs a stable baseline feature identity."
+    },
+    {
+      "from": "TMP-006",
+      "to": "REL-010",
+      "kind": "required",
+      "basis": "The join needs a typed event identity."
+    },
+    {
+      "from": "EVD-003",
+      "to": "TMP-013",
+      "kind": "required",
+      "basis": "Clustering needs normalized evidence intervals and IDs."
+    },
+    {
+      "from": "EVD-003",
+      "to": "EVD-004",
+      "kind": "required",
+      "basis": "Conflict records need stable evidence identities."
+    },
+    {
+      "from": "TMP-017",
+      "to": "TMP-018",
+      "kind": "required",
+      "basis": "The peak detector consumes a daily residual series."
+    },
+    {
+      "from": "TMP-018",
+      "to": "TMP-024",
+      "kind": "required",
+      "basis": "Rejected-peak diagnostics need considered peak candidates."
+    },
+    {
+      "from": "CMP-010",
+      "to": "CMP-022",
+      "kind": "required",
+      "basis": "Parity checks consume typed document nodes."
+    },
+    {
+      "from": "EVD-003",
+      "to": "CMP-021",
+      "kind": "required",
+      "basis": "Seven distinct projections consume typed evidence."
+    },
+    {
+      "from": "TMP-017",
+      "to": "EVD-013",
+      "kind": "optional",
+      "basis": "Current daily states already expose contributors."
+    },
+    {
+      "from": "REL-001",
+      "to": "TMP-012",
+      "kind": "optional",
+      "basis": "Reusable periodic arithmetic avoids duplicate wrap logic."
+    },
+    {
+      "from": "TMP-009",
+      "to": "TMP-010",
+      "kind": "optional",
+      "basis": "Parent cycle segments can seed recursive subdivision."
+    },
+    {
+      "from": "CMP-007",
+      "to": "CMP-019",
+      "kind": "optional",
+      "basis": "A declarative content table can supply fallback leaves."
+    },
+    {
+      "from": "REL-006",
+      "to": "EVD-009",
+      "kind": "optional",
+      "basis": "Typed pairwise features can seed evidence edges."
+    },
+    {
+      "from": "FND-005",
+      "to": "CRT-008",
+      "kind": "optional",
+      "basis": "Versioned profiles can identify registry methodology."
+    }
+  ],
+  "overlap_without_equivalence": [
+    {
+      "ids": [
+        "REL-001",
+        "REL-006"
+      ],
+      "reason": "A periodic predicate is a prerequisite for some typed pairwise features, not the feature extractor."
+    },
+    {
+      "ids": [
+        "TMP-013",
+        "TMP-018"
+      ],
+      "reason": "Interval-graph clustering and peak detection use different predicates and outputs."
+    },
+    {
+      "ids": [
+        "EVD-009",
+        "EVD-003"
+      ],
+      "reason": "Typed evidence records do not provide graph-based independence or coherence."
+    },
+    {
+      "ids": [
+        "CMP-005",
+        "CMP-019"
+      ],
+      "reason": "Claim gating and ordered fallback solve different selection problems."
+    },
+    {
+      "ids": [
+        "SPA-003",
+        "SPA-015"
+      ],
+      "reason": "Both currently reuse ranking, while the latter additionally specifies similarity handling."
+    }
+  ],
+  "dependency_limit": "Only evidenced contract prerequisites are marked required. Unlisted edges are unknown, not proof of independence."
+}

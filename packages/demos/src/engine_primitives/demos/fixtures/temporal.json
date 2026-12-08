@@ -1,0 +1,34 @@
+{
+  "start": "2025-01-01",
+  "end": "2025-01-15",
+  "smooth_width": 3,
+  "baseline_width": 7,
+  "enter": 0.18,
+  "exit": 0.04,
+  "signals": [
+    {
+      "id": "load_background",
+      "start": "2025-01-01",
+      "end": "2025-01-15",
+      "role": "structural",
+      "intensity": 0.2,
+      "confidence": 0.9
+    },
+    {
+      "id": "temperature_spike",
+      "start": "2025-01-05",
+      "end": "2025-01-07",
+      "role": "trigger",
+      "intensity": 0.8,
+      "confidence": 0.85
+    },
+    {
+      "id": "vibration_spike",
+      "start": "2025-01-09",
+      "end": "2025-01-10",
+      "role": "trigger",
+      "intensity": 0.7,
+      "confidence": 0.8
+    }
+  ]
+}

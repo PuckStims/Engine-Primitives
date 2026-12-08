@@ -1,0 +1,3794 @@
+{
+  "schema_version": "1.1",
+  "scope": "independent computational contracts and explicitly deferred capabilities",
+  "counts": {
+    "Specified": 97,
+    "Implemented": 2,
+    "Partially implemented": 6,
+    "Experimental": 21,
+    "Conceptual": 4
+  },
+  "families": {
+    "foundations": 6,
+    "spatial": 15,
+    "relations": 16,
+    "criteria": 11,
+    "evidence": 16,
+    "composition": 22,
+    "temporal": 24,
+    "visualization": 5,
+    "validation": 9,
+    "state": 6
+  },
+  "mechanisms": [
+    {
+      "id": "FND-001",
+      "family": "foundations",
+      "name": "Typed normalization and validation boundary",
+      "computational_purpose": "Typed normalization and validation boundary",
+      "input_contract": "Date, time, location, and optional route fields.",
+      "output_contract": "Normalized intake fields or validation error.",
+      "mathematical_or_logical_operation": "Parse dates and bounded fields.",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.core.contracts.nonempty",
+        "engine_primitives.core.contracts.unit_interval",
+        "engine_primitives.core.contracts.Provenance"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CoreTests.test_validation"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-001",
+      "family": "spatial",
+      "name": "Fuzzy geographic entity resolution with ambiguity control",
+      "computational_purpose": "Fuzzy geographic entity resolution with ambiguity control",
+      "input_contract": "Place text and local gazetteer",
+      "output_contract": "Coordinates timezone or explicit ambiguity",
+      "mathematical_or_logical_operation": "Name normalization candidate sorting and country region matching",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "FND-002",
+      "family": "foundations",
+      "name": "Disambiguate local time into UTC instants",
+      "computational_purpose": "Disambiguate local time into UTC instants",
+      "input_contract": "Local date/time, timezone, and offset preference.",
+      "output_contract": "UTC instant or explicit ambiguous/nonexistent-time result.",
+      "mathematical_or_logical_operation": "Detect folds and gaps and match offsets.",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.core.contracts.ValidationError"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CoreTests.test_validation"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "FND-003",
+      "family": "foundations",
+      "name": "External numerical library adapter with per-item failure metadata",
+      "computational_purpose": "External numerical library adapter with per-item failure metadata",
+      "input_contract": "Julian day entity identifier and numerical source assets",
+      "output_contract": "Position and calculation trace",
+      "mathematical_or_logical_operation": "Numerical lookup with failure isolation",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "FND-004",
+      "family": "foundations",
+      "name": "Canonical feature snapshot",
+      "computational_purpose": "Canonical feature snapshot",
+      "input_contract": "Typed entity records and provider outputs.",
+      "output_contract": "Canonical feature snapshot with missingness and provenance.",
+      "mathematical_or_logical_operation": "Normalize fields and assemble a deterministic schema.",
+      "configurable_parameters": "Schema, entity IDs, provider precedence.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Absent provider outputs and conflicting IDs.",
+      "complexity": null,
+      "validation_requirements": "Schema and missing-field fixtures.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "semantic_invariants",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-001",
+      "family": "relations",
+      "name": "Periodic distance and tolerance predicate",
+      "computational_purpose": "Periodic distance and tolerance predicate",
+      "input_contract": "Periodic positions, positive period, target, and tolerance.",
+      "output_contract": "Shortest distance and Boolean target match.",
+      "mathematical_or_logical_operation": "Shorter modular arc, then tolerance comparison.",
+      "configurable_parameters": "Period, target, tolerance.",
+      "semantic_invariants": [
+        "Wrap-equivalent inputs have equivalent results."
+      ],
+      "edge_cases_and_failures": "Invalid finite range or period raises ValidationError.",
+      "complexity": "O(1).",
+      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "implementation_maturity": "Implemented",
+      "implemented_scope": "Shortest circular distance over any positive period.",
+      "implementation_path": "packages/relations/src/engine_primitives/relations",
+      "repository_fidelity": "complete implementation",
+      "neutral_symbols": [
+        "engine_primitives.relations.graph.cyclic_distance",
+        "engine_primitives.relations.graph.relation_matches"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::RelationTests.test_wrap_boundary_and_components",
+        "tests/test_mathematical_contracts.py::MathematicalContracts.test_cyclic_distance_and_tolerance"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": []
+    },
+    {
+      "id": "REL-002",
+      "family": "relations",
+      "name": "Categorical distribution scoring",
+      "computational_purpose": "Categorical distribution scoring",
+      "input_contract": "Canonical entity placements",
+      "output_contract": "Counts balance and dominance tiers",
+      "mathematical_or_logical_operation": "Weighted categorical counts and thresholding",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-003",
+      "family": "relations",
+      "name": "Weighted rule-table classifier",
+      "computational_purpose": "Weighted rule-table classifier",
+      "input_contract": "Features, context, and an explicit condition table.",
+      "output_contract": "Scores, classes, and matched-rule trace.",
+      "mathematical_or_logical_operation": "Evaluate conditions, apply weights, bound scores.",
+      "configurable_parameters": "Rules, weights, bounds, tie order.",
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": "Missing and conflicting rules.",
+      "complexity": null,
+      "validation_requirements": "Table boundaries and weight sensitivity.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-004",
+      "family": "relations",
+      "name": "Directed graph traversal with cycle detection",
+      "computational_purpose": "Directed graph traversal with cycle detection",
+      "input_contract": "Directed entity assignment map and rule table.",
+      "output_contract": "Chains, roots, cycles, and reciprocal pairs.",
+      "mathematical_or_logical_operation": "Traverse a functional directed graph and detect cycles.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Wrap-equivalent inputs have equivalent results.",
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define periodicity, wrap, zero-period, and phase-boundary tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "related independent implementation",
+      "neutral_symbols": [
+        "engine_primitives.relations.graph.connected_components"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::RelationTests.test_wrap_boundary_and_components"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-005",
+      "family": "relations",
+      "name": "Small motif recognition in a typed graph",
+      "computational_purpose": "Small motif recognition in a typed graph",
+      "input_contract": "relation graph and placement records",
+      "output_contract": "Named motifs with evidence links",
+      "mathematical_or_logical_operation": "Connection predicates and subgraph templates",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-006",
+      "family": "relations",
+      "name": "Typed pairwise graph feature extraction",
+      "computational_purpose": "Typed pairwise graph feature extraction",
+      "input_contract": "Entity positions, relation predicates, and relative-motion records.",
+      "output_contract": "Typed pairwise graph features.",
+      "mathematical_or_logical_operation": "Normalize tolerances and evaluate relative motion.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.relations.graph.relation_matches"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::RelationTests.test_wrap_boundary_and_components"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-007",
+      "family": "relations",
+      "name": "Spatial and categorical salience",
+      "computational_purpose": "Spatial and categorical salience",
+      "input_contract": "Positions with declared units and categorical memberships.",
+      "output_contract": "Separate proximity and category salience components.",
+      "mathematical_or_logical_operation": "Combine distances with weighted category counts.",
+      "configurable_parameters": "Distance metric, units, category weights.",
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": "Undefined coordinates and missing categories.",
+      "complexity": null,
+      "validation_requirements": "Wrap, units, and missing-category tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-008",
+      "family": "relations",
+      "name": "Contextual rule activation",
+      "computational_purpose": "Contextual rule activation",
+      "input_contract": "Context, typed features, and guarded rules.",
+      "output_contract": "Active rule IDs and evaluation trace.",
+      "mathematical_or_logical_operation": "Evaluate predicates with explicit precedence.",
+      "configurable_parameters": "Guards, precedence, unknown-context policy.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Unknown context must not activate a rule silently.",
+      "complexity": null,
+      "validation_requirements": "Truth table and precedence tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "semantic_invariants",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-001",
+      "family": "criteria",
+      "name": "Input-quality propagated eligibility",
+      "computational_purpose": "Input-quality propagated eligibility",
+      "input_contract": "input time state and relevant feature dependence",
+      "output_contract": "Confidence assessment and availability flags",
+      "mathematical_or_logical_operation": "Explicit state validation and dependency gates",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-002",
+      "family": "criteria",
+      "name": "Multi-dimensional score vector",
+      "computational_purpose": "Multi-dimensional score vector",
+      "input_contract": "Typed features and scoring policy.",
+      "output_contract": "Bounded component scores and driver metadata.",
+      "mathematical_or_logical_operation": "Weighted bounded combinations and dominant-component selection.",
+      "configurable_parameters": "Feature schema, weights, bounds, tie policy.",
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": "Missing features and invalid weights.",
+      "complexity": null,
+      "validation_requirements": "Boundary, monotonicity, and tie tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-009",
+      "family": "relations",
+      "name": "Tiered optional feature evaluator",
+      "computational_purpose": "Tiered optional feature evaluator",
+      "input_contract": "Optional features, eligibility rules, and context.",
+      "output_contract": "Eligible results and rejection reasons.",
+      "mathematical_or_logical_operation": "Apply tiered filters before optional relation lookup.",
+      "configurable_parameters": "Tier rules and missing-value policy.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Absent and ineligible inputs remain distinct.",
+      "complexity": null,
+      "validation_requirements": "Present, absent, and conflicting feature tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "semantic_invariants",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-001",
+      "family": "evidence",
+      "name": "Policy registry with output eligibility",
+      "computational_purpose": "Policy registry with output eligibility",
+      "input_contract": "Method IDs, output IDs, and policy registry.",
+      "output_contract": "Eligibility metadata or explicit denial.",
+      "mathematical_or_logical_operation": "Resolve declarative method and output rules.",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.governance.claims.ClaimPolicy",
+        "engine_primitives.governance.claims.evaluate_claim"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::GovernanceTests.test_missing_and_independence"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-001",
+      "family": "composition",
+      "name": "Evidence-preserving layered projection",
+      "computational_purpose": "Evidence-preserving layered projection",
+      "input_contract": "baseline payload report type formula outputs",
+      "output_contract": "Layered bundle routing and trace",
+      "mathematical_or_logical_operation": "Conditional surface projection with source metadata",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define frame, unit, wrap, and degenerate-geometry tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "FND-005",
+      "family": "foundations",
+      "name": "Versioned calculation policy profile",
+      "computational_purpose": "Versioned calculation policy profile",
+      "input_contract": "Methodology name, version, and mapping.",
+      "output_contract": "MethodologyProfile with string and Mapping-type checks.",
+      "mathematical_or_logical_operation": "Validate nonempty strings and mapping type; do not traverse parameters.",
+      "configurable_parameters": "Name, version, mapping.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Parameter contents remain mutable and unvalidated.",
+      "complexity": "O(1) for current checks.",
+      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Versioned methodology profile metadata.",
+      "implementation_path": "packages/core/src/engine_primitives/core",
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.core.contracts.MethodologyProfile"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::GovernanceTests.test_allowed_with_conflict_recorded"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": [
+        "semantic_invariants"
+      ]
+    },
+    {
+      "id": "TMP-001",
+      "family": "temporal",
+      "name": "Coarse-to-fine periodic event detection",
+      "computational_purpose": "Coarse-to-fine periodic event detection",
+      "input_contract": "baseline targets date interval step and activation profile",
+      "output_contract": "Entry peak leave and multi-pass cycle events",
+      "mathematical_or_logical_operation": "Sampled crossing search refinement and cycle merge",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Wrap-equivalent inputs have equivalent results.",
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define periodicity, wrap, zero-period, and phase-boundary tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-002",
+      "family": "temporal",
+      "name": "Numerical root and local optimum search",
+      "computational_purpose": "Numerical root and local optimum search",
+      "input_contract": "Sampled angle differences and time bracket",
+      "output_contract": "Contact instants and boundaries",
+      "mathematical_or_logical_operation": "Bisection and golden-section minimization",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-003",
+      "family": "temporal",
+      "name": "Heterogeneous event detector interface",
+      "computational_purpose": "Heterogeneous event detector interface",
+      "input_contract": "Time-indexed measurements and detector definitions.",
+      "output_contract": "Typed events with detector identity and provenance.",
+      "mathematical_or_logical_operation": "Compose detector-specific crossing and derivative operations.",
+      "configurable_parameters": "Detector registry, thresholds, sampling step.",
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": "Gaps, simultaneous events, and detector failures.",
+      "complexity": null,
+      "validation_requirements": "Per-detector boundary and isolation tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-004",
+      "family": "temporal",
+      "name": "High-resolution event sampling and priority selection",
+      "computational_purpose": "High-resolution event sampling and priority selection",
+      "input_contract": "Time interval, feature snapshot, and detector policy.",
+      "output_contract": "Dated sampled activations with priority metadata.",
+      "mathematical_or_logical_operation": "Sample events, apply tolerance filters, reject boundary artifacts.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "related independent implementation",
+      "neutral_symbols": [
+        "engine_primitives.temporal.series.build_series"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::TemporalTests.test_series_channels_and_provenance"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-005",
+      "family": "temporal",
+      "name": "Policy-driven alternate event scanner",
+      "computational_purpose": "Policy-driven alternate event scanner",
+      "input_contract": "baseline payload interval and formula config",
+      "output_contract": "Alternate event windows; independent schema unresolved.",
+      "mathematical_or_logical_operation": "Target eligibility and contact scanning",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "output_contract",
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-006",
+      "family": "temporal",
+      "name": "Canonical event envelope and provenance adapter",
+      "computational_purpose": "Canonical event envelope and provenance adapter",
+      "input_contract": "Scanner event dictionary",
+      "output_contract": "Stable event ID method family timing confidence trace",
+      "mathematical_or_logical_operation": "Schema normalization stable hashing and missing-data disclosure",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-010",
+      "family": "relations",
+      "name": "Event-to-baseline feature join",
+      "computational_purpose": "Event-to-baseline feature join",
+      "input_contract": "Stable baseline anchors and typed events.",
+      "output_contract": "Event-anchor links with match reasons.",
+      "mathematical_or_logical_operation": "Join events to anchors under explicit identity or compatibility rules.",
+      "configurable_parameters": "Join keys, tolerance, unmatched policy.",
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": "Duplicate keys and unmatched events.",
+      "complexity": null,
+      "validation_requirements": "Join and tolerance-boundary tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-003",
+      "family": "criteria",
+      "name": "Context-sensitive event relevance profile",
+      "computational_purpose": "Context-sensitive event relevance profile",
+      "input_contract": "baseline features and input-time state",
+      "output_contract": "Target weights focal points and confidence",
+      "mathematical_or_logical_operation": "Weighted feature projection and confidence modifiers",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved.",
+        "Event identity, order, and interval boundaries remain explicit.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-002",
+      "family": "evidence",
+      "name": "Decomposed score accounting",
+      "computational_purpose": "Decomposed score accounting",
+      "input_contract": "Event profile and component score records.",
+      "output_contract": "Component breakdown and rank reasons.",
+      "mathematical_or_logical_operation": "Combine bounded additive components while retaining contributions.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.evidence.synthesis.Observation",
+        "engine_primitives.evidence.synthesis.ClaimEvidence"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::EvidenceTests.test_duplicate_and_contradiction_separate"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-007",
+      "family": "temporal",
+      "name": "Temporal and thematic event correlation",
+      "computational_purpose": "Temporal and thematic event correlation",
+      "input_contract": "Adapter-supplied cyclic schedule events, time-scaled trajectories, and shared-offset events.",
+      "output_contract": "Enriched family arrays and link references",
+      "mathematical_or_logical_operation": "Overlap topic and score routing",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-008",
+      "family": "temporal",
+      "name": "Periodic return crossing search",
+      "computational_purpose": "Periodic return crossing search",
+      "input_contract": "baseline longitudes and date interval",
+      "output_contract": "Return events with exact moments",
+      "mathematical_or_logical_operation": "Signed angular difference crossing and bisection",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Wrap-equivalent inputs have equivalent results."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define periodicity, wrap, zero-period, and phase-boundary tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-009",
+      "family": "temporal",
+      "name": "Deterministic cyclic scheduler",
+      "computational_purpose": "Deterministic cyclic scheduler",
+      "input_contract": "Epoch, positive cycle length, phase policy, and interval.",
+      "output_contract": "Ordered segments with exact boundaries.",
+      "mathematical_or_logical_operation": "Map time to phase and emit ordered segments.",
+      "configurable_parameters": "Period, phase, segment order, closure.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Zero period and adjacent-boundary overlap.",
+      "complexity": null,
+      "validation_requirements": "Periodicity and partition properties.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "semantic_invariants",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-011",
+      "family": "relations",
+      "name": "Conditional modular arithmetic features",
+      "computational_purpose": "Conditional modular arithmetic features",
+      "input_contract": "Three adapter-selected reference entities, periodic positions, and binary context.",
+      "output_contract": "Named derived periodic positions.",
+      "mathematical_or_logical_operation": "Modular sums with context-controlled sign choice.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Wrap-equivalent inputs have equivalent results."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define periodicity, wrap, zero-period, and phase-boundary tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-010",
+      "family": "temporal",
+      "name": "Hierarchical cyclic interval generator",
+      "computational_purpose": "Hierarchical cyclic interval generator",
+      "input_contract": "Parent intervals and subdivision rules.",
+      "output_contract": "Nested child intervals with parent links.",
+      "mathematical_or_logical_operation": "Recursively partition intervals by configured ratios.",
+      "configurable_parameters": "Depth, ratios, rounding, closure.",
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": "Children must not overlap or leave gaps without policy.",
+      "complexity": null,
+      "validation_requirements": "Partition conservation and rounding tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-011",
+      "family": "temporal",
+      "name": "Time-scaled trajectory detector",
+      "computational_purpose": "Time-scaled trajectory detector",
+      "input_contract": "Trajectory, time transform, predicate, and interval.",
+      "output_contract": "Crossing or optimum events with source and transformed time.",
+      "mathematical_or_logical_operation": "Reparameterize time and detect target events.",
+      "configurable_parameters": "Scale, interpolation, tolerance, sampling.",
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": "Non-monotonic transforms and sparse samples.",
+      "complexity": null,
+      "validation_requirements": "Identity-transform and crossing tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-012",
+      "family": "temporal",
+      "name": "Shared-offset periodic projection",
+      "computational_purpose": "Shared-offset periodic projection",
+      "input_contract": "Periodic positions and shared offset function.",
+      "output_contract": "Projected positions and optional predicate hits.",
+      "mathematical_or_logical_operation": "Add a common offset modulo a positive period.",
+      "configurable_parameters": "Period, offset, sampling, wrap convention.",
+      "semantic_invariants": [
+        "Wrap-equivalent inputs have equivalent results."
+      ],
+      "edge_cases_and_failures": "Wrap equivalence and invalid period.",
+      "complexity": null,
+      "validation_requirements": "Translation and wrap properties.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-003",
+      "family": "evidence",
+      "name": "Typed evidence intermediate representation",
+      "computational_purpose": "Typed evidence intermediate representation",
+      "input_contract": "Heterogeneous event records with method metadata.",
+      "output_contract": "Canonical evidence records with stable IDs and provenance.",
+      "mathematical_or_logical_operation": "Normalize fields and generate stable identities.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define duplicate, opposing, missing, and provenance-preservation tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.evidence.synthesis.Observation",
+        "engine_primitives.evidence.synthesis.ClaimEvidence"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::EvidenceTests.test_duplicate_and_contradiction_separate"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-013",
+      "family": "temporal",
+      "name": "Interval graph clustering",
+      "computational_purpose": "Interval graph clustering",
+      "input_contract": "Evidence intervals with method and topic labels.",
+      "output_contract": "Interval clusters with member IDs and provenance.",
+      "mathematical_or_logical_operation": "Build overlap links and cluster under compatibility rules.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation.",
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "related independent implementation",
+      "neutral_symbols": [
+        "engine_primitives.temporal.series.detect_episodes"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::TemporalTests.test_episode_gap_and_contiguity"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-004",
+      "family": "evidence",
+      "name": "Typed conflict detector",
+      "computational_purpose": "Typed conflict detector",
+      "input_contract": "Evidence intervals, operation labels, and conflict scores.",
+      "output_contract": "Contradiction records with supporting evidence IDs.",
+      "mathematical_or_logical_operation": "Apply overlap and compatibility predicates with threshold.",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.evidence.synthesis.synthesize"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::EvidenceTests.test_duplicate_and_contradiction_separate"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-014",
+      "family": "temporal",
+      "name": "Multiscale temporal synthesis",
+      "computational_purpose": "Multiscale temporal synthesis",
+      "input_contract": "Evidence interval months and domain map",
+      "output_contract": "Temporal clusters, conflicts, coarse interval summaries, and explanatory categories; schema unresolved.",
+      "mathematical_or_logical_operation": "Interval aggregation and topic recurrence",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "output_contract",
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-005",
+      "family": "evidence",
+      "name": "Event-set structural convergence",
+      "computational_purpose": "Event-set structural convergence",
+      "input_contract": "Current event timeline blocks and confidence",
+      "output_contract": "Convergence objects and prose selections",
+      "mathematical_or_logical_operation": "Time/domain overlap and anchor qualification",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-015",
+      "family": "temporal",
+      "name": "Sequence smoothing and continuity tracking",
+      "computational_purpose": "Sequence smoothing and continuity tracking",
+      "input_contract": "Events convergences months and content pack",
+      "output_contract": "Month climate and continuity records",
+      "mathematical_or_logical_operation": "Weighted event selection and adjacent-period links",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-004",
+      "family": "criteria",
+      "name": "Budgeted ranking with diversity controls",
+      "computational_purpose": "Budgeted ranking with diversity controls",
+      "input_contract": "Scored events and output limits",
+      "output_contract": "Selected dated events",
+      "mathematical_or_logical_operation": "Score sorting caps and event identity deduplication",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-002",
+      "family": "composition",
+      "name": "Recency-aware constrained content selection",
+      "computational_purpose": "Recency-aware constrained content selection",
+      "input_contract": "Conditions, content variants, and previously selected IDs.",
+      "output_contract": "Varied content units with selection trace.",
+      "mathematical_or_logical_operation": "Apply recency penalties, overuse budgets, duplicate suppression.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define selection trace, missing-leaf, and fallback-exhaustion tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "related independent implementation",
+      "neutral_symbols": [
+        "engine_primitives.composition.narrative.plan_narrative",
+        "engine_primitives.composition.narrative.realize"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CompositionTests.test_seed_and_claim_gate"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-003",
+      "family": "composition",
+      "name": "Evidence-to-presentation projection",
+      "computational_purpose": "Evidence-to-presentation projection",
+      "input_contract": "Forecast synthesis sidecar content pack",
+      "output_contract": "Client cards and fallback surface",
+      "mathematical_or_logical_operation": "Eligibility and fallback routing",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define selection trace, missing-leaf, and fallback-exhaustion tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-002",
+      "family": "spatial",
+      "name": "Spatial reference-frame transformation",
+      "computational_purpose": "Spatial reference-frame transformation",
+      "input_contract": "baseline state destination coordinates",
+      "output_contract": "Relocated placements and change record",
+      "mathematical_or_logical_operation": "Recompute angular frame and categorical reassignment",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define frame, unit, wrap, and degenerate-geometry tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-003",
+      "family": "spatial",
+      "name": "Feature extraction and evidence ranking",
+      "computational_purpose": "Feature extraction and evidence ranking",
+      "input_contract": "Candidates with metrics and weighted criteria.",
+      "output_contract": "Pool-relative ranked candidates; feature extraction absent.",
+      "mathematical_or_logical_operation": "Midrank percentiles and weighted mean.",
+      "configurable_parameters": "Weights, direction, missing policy.",
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": "Missing metrics fail or drop row; one-item pool maps to 0.5.",
+      "complexity": "O(C N^2) for C criteria and N candidates.",
+      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Pool-relative multi-factor ranking",
+      "implementation_path": "packages/criteria/src/engine_primitives/criteria",
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.criteria.ranking.rank"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CriteriaTests.test_rank_and_pool_trace"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": []
+    },
+    {
+      "id": "SPA-004",
+      "family": "spatial",
+      "name": "Spherical nearest-point search",
+      "computational_purpose": "Spherical nearest-point search",
+      "input_contract": "baseline geometry and destination coordinates",
+      "output_contract": "Line items distances and strength bands",
+      "mathematical_or_logical_operation": "Sidereal transforms and haversine distance",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-005",
+      "family": "spatial",
+      "name": "Bearing cross-track and along-track geometry",
+      "computational_purpose": "Bearing cross-track and along-track geometry",
+      "input_contract": "Origin, destination, waypoints, and reference bearing in a declared coordinate frame.",
+      "output_contract": "Ranked directions and route evidence",
+      "mathematical_or_logical_operation": "Spherical trigonometry and weighted alignment",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-006",
+      "family": "spatial",
+      "name": "Spatiotemporal window scanner",
+      "computational_purpose": "Spatiotemporal window scanner",
+      "input_contract": "baseline and destination plus date range",
+      "output_contract": "TimingWindow records and evidence",
+      "mathematical_or_logical_operation": "Time sampling angular targets and threshold windows",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-007",
+      "family": "spatial",
+      "name": "Intent-to-weight profile mapping",
+      "computational_purpose": "Intent-to-weight profile mapping",
+      "input_contract": "Intent descriptors and candidate context.",
+      "output_contract": "Contextual weight profile.",
+      "mathematical_or_logical_operation": "Map declared intent categories to bounded weights.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.criteria.ranking.Criterion"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CriteriaTests.test_rank_and_pool_trace"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-008",
+      "family": "spatial",
+      "name": "Typed semantic intermediate representation",
+      "computational_purpose": "Typed semantic intermediate representation",
+      "input_contract": "Location evidence and taxonomy",
+      "output_contract": "Resolved meaning evidence",
+      "mathematical_or_logical_operation": "Mapping confidence and source references",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define duplicate, opposing, missing, and provenance-preservation tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-009",
+      "family": "spatial",
+      "name": "Evidence clusterer with confidence bands",
+      "computational_purpose": "Evidence clusterer with confidence bands",
+      "input_contract": "Resolved evidence records",
+      "output_contract": "Theme clusters and bands",
+      "mathematical_or_logical_operation": "Strength aggregation and categorical grouping",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define duplicate, opposing, missing, and provenance-preservation tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-010",
+      "family": "spatial",
+      "name": "Hierarchical content planning",
+      "computational_purpose": "Hierarchical content planning",
+      "input_contract": "Goal profile and evidence clusters",
+      "output_contract": "Ordered report plan",
+      "mathematical_or_logical_operation": "Rule-based relevance and section routing",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define selection trace, missing-leaf, and fallback-exhaustion tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-011",
+      "family": "spatial",
+      "name": "Multi-entity feature differencing",
+      "computational_purpose": "Multi-entity feature differencing",
+      "input_contract": "Two place evidence records",
+      "output_contract": "Comparative feature and tradeoff record",
+      "mathematical_or_logical_operation": "Matched dimensions and relative scoring",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-012",
+      "family": "spatial",
+      "name": "Candidate schema and eligibility gate",
+      "computational_purpose": "Candidate schema and eligibility gate",
+      "input_contract": "Candidate JSON catalog",
+      "output_contract": "Validated active destinations",
+      "mathematical_or_logical_operation": "Schema rules and active flags",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-013",
+      "family": "spatial",
+      "name": "ETL with stable entity IDs",
+      "computational_purpose": "ETL with stable entity IDs",
+      "input_contract": "GeoNames rows or cache",
+      "output_contract": "Normalized city candidates",
+      "mathematical_or_logical_operation": "Slug IDs population tiers deduplication",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-014",
+      "family": "spatial",
+      "name": "Local indexed candidate store",
+      "computational_purpose": "Local indexed candidate store",
+      "input_contract": "Normalized city records and filters",
+      "output_contract": "Candidate query results",
+      "mathematical_or_logical_operation": "SQLite upsert and curated overlay merge",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "SPA-015",
+      "family": "spatial",
+      "name": "Multi-factor candidate ranking with optional similarity policy",
+      "computational_purpose": "Multi-factor candidate ranking with optional similarity policy",
+      "input_contract": "Candidates with metrics and weighted criteria.",
+      "output_contract": "Pool-relative rankings; similarity filtering absent.",
+      "mathematical_or_logical_operation": "Midrank percentiles and weighted mean.",
+      "configurable_parameters": "Weights, direction, missing policy.",
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": "Near duplicates are not removed; pool changes scores.",
+      "complexity": "O(C N^2).",
+      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Per-criterion percentile ranking",
+      "implementation_path": "packages/criteria/src/engine_primitives/criteria",
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.criteria.ranking.rank"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CriteriaTests.test_rank_and_pool_trace"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": []
+    },
+    {
+      "id": "CMP-004",
+      "family": "composition",
+      "name": "Plugin interface and dispatch registry",
+      "computational_purpose": "Plugin interface and dispatch registry",
+      "input_contract": "Canonical report type and request",
+      "output_contract": "Product context and output artifacts",
+      "mathematical_or_logical_operation": "Registry lookup and facade dispatch",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VIS-001",
+      "family": "visualization",
+      "name": "Projection and layer-status visualization",
+      "computational_purpose": "Projection and layer-status visualization",
+      "input_contract": "Coordinate anchors line data and status",
+      "output_contract": "SVG map and layer metadata",
+      "mathematical_or_logical_operation": "Longitude wrap and equirectangular projection",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define frame, unit, wrap, and degenerate-geometry tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VIS-002",
+      "family": "visualization",
+      "name": "Circular graph layout and lane assignment",
+      "computational_purpose": "Circular graph layout and lane assignment",
+      "input_contract": "entities angles regions and relations",
+      "output_contract": "Geometry data and SVG",
+      "mathematical_or_logical_operation": "Polar coordinates arc sectors and collision lanes",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VIS-003",
+      "family": "visualization",
+      "name": "Time-series area and path rendering",
+      "computational_purpose": "Time-series area and path rendering",
+      "input_contract": "Month events and intensity values",
+      "output_contract": "River data and SVG",
+      "mathematical_or_logical_operation": "Temporal aggregation and Bézier path construction",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VIS-004",
+      "family": "visualization",
+      "name": "Node-edge visual grammar",
+      "computational_purpose": "Node-edge visual grammar",
+      "input_contract": "state nodes and relations",
+      "output_contract": "Mesh data and SVG",
+      "mathematical_or_logical_operation": "Polar point placement and edge geometry",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-005",
+      "family": "composition",
+      "name": "Rule-based content router",
+      "computational_purpose": "Rule-based content router",
+      "input_contract": "Semantic units, eligibility decisions, integer seed.",
+      "output_contract": "Selected and withheld IDs; hierarchical routing absent.",
+      "mathematical_or_logical_operation": "Sort priority/ID and admit only eligible claims.",
+      "configurable_parameters": "Priority, eligibility map, seed.",
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": "Missing eligibility withholds; missing selected unit fails.",
+      "complexity": "O(U log U) plus supporting-ID aggregation.",
+      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Claim-gated curated unit selection",
+      "implementation_path": "packages/composition/src/engine_primitives/composition",
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.composition.narrative.plan_narrative"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CompositionTests.test_seed_and_claim_gate"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": []
+    },
+    {
+      "id": "CMP-006",
+      "family": "composition",
+      "name": "Semantic feature projection",
+      "computational_purpose": "Semantic feature projection",
+      "input_contract": "baseline indexes and report type",
+      "output_contract": "Report-ready variables",
+      "mathematical_or_logical_operation": "Derived feature naming and fallback",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define selection trace, missing-leaf, and fallback-exhaustion tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-007",
+      "family": "composition",
+      "name": "Declarative content decision tables",
+      "computational_purpose": "Declarative content decision tables",
+      "input_contract": "Computed selectors and content decision tables.",
+      "output_contract": "Selected leaves with rule metadata.",
+      "mathematical_or_logical_operation": "Nested table lookup with ordered fallback.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define selection trace, missing-leaf, and fallback-exhaustion tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.composition.narrative.SemanticUnit"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CompositionTests.test_seed_and_claim_gate"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-012",
+      "family": "relations",
+      "name": "Bipartite directed interaction graph",
+      "computational_purpose": "Bipartite directed interaction graph",
+      "input_contract": "Two baseline payloads",
+      "output_contract": "Directed relations and overlays",
+      "mathematical_or_logical_operation": "Pairwise circular geometry and region mapping",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-013",
+      "family": "relations",
+      "name": "Graph fusion and repeated-motif analysis",
+      "computational_purpose": "Graph fusion and repeated-motif analysis",
+      "input_contract": "Two baseline payloads and relationship edges",
+      "output_contract": "Composite features and repeated themes",
+      "mathematical_or_logical_operation": "Circular midpoint and motif counts",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-006",
+      "family": "evidence",
+      "name": "Multi-source topic score and confidence",
+      "computational_purpose": "Multi-source topic score and confidence",
+      "input_contract": "Directed relations overlays and composite",
+      "output_contract": "Topic signatures polarity and convergence",
+      "mathematical_or_logical_operation": "Family confidence and bounded salience",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-008",
+      "family": "composition",
+      "name": "Procedural explanation planning",
+      "computational_purpose": "Procedural explanation planning",
+      "input_contract": "Pair payload topic map and content leaves",
+      "output_contract": "Ordered narrative sections",
+      "mathematical_or_logical_operation": "Evidence grouping polarity selection and prose composition",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define duplicate, opposing, missing, and provenance-preservation tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-007",
+      "family": "evidence",
+      "name": "Feature extraction into typed counts and relations",
+      "computational_purpose": "Feature extraction into typed counts and relations",
+      "input_contract": "baseline payload",
+      "output_contract": "Normalized features",
+      "mathematical_or_logical_operation": "Count and relation normalization",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-005",
+      "family": "criteria",
+      "name": "Multi-axis expert-system ranking",
+      "computational_purpose": "Multi-axis expert-system ranking",
+      "input_contract": "Extracted state features and overlay state",
+      "output_contract": "Mode scores and contributions",
+      "mathematical_or_logical_operation": "Weighted feature scoring polarity and balance",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-006",
+      "family": "criteria",
+      "name": "Stateful score fusion",
+      "computational_purpose": "Stateful score fusion",
+      "input_contract": "Baseline scores and client check-in",
+      "output_contract": "State snapshot primary and secondary mode",
+      "mathematical_or_logical_operation": "Overlay normalization and argmax",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-009",
+      "family": "composition",
+      "name": "Expert-system explanation assembly",
+      "computational_purpose": "Expert-system explanation assembly",
+      "input_contract": "Scored modes source evidence and content pack",
+      "output_contract": "Typed report with validated blocks",
+      "mathematical_or_logical_operation": "Contribution tracking and schema validation",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-010",
+      "family": "composition",
+      "name": "Typed report AST",
+      "computational_purpose": "Typed report AST",
+      "input_contract": "Composition context and typed block builders.",
+      "output_contract": "Document tree with typed nodes and provenance.",
+      "mathematical_or_logical_operation": "Dispatch composers and construct typed blocks.",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.composition.narrative.NarrativePlan"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::CompositionTests.test_seed_and_claim_gate"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-001",
+      "family": "validation",
+      "name": "Multi-format renderer and consistency checker",
+      "computational_purpose": "Multi-format renderer and consistency checker",
+      "input_contract": "Typed document tree, rendering target, and presentation policy.",
+      "output_contract": "DOCX and parity issues",
+      "mathematical_or_logical_operation": "Node dispatch style mapping marker comparison",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-002",
+      "family": "validation",
+      "name": "Reproducible artifact provenance",
+      "computational_purpose": "Reproducible artifact provenance",
+      "input_contract": "Input files, method versions, and artifact paths.",
+      "output_contract": "Manifest with versions and fingerprints.",
+      "mathematical_or_logical_operation": "Hash artifacts and bind method versions.",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define duplicate, opposing, missing, and provenance-preservation tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "related independent implementation",
+      "neutral_symbols": [
+        "engine_primitives.agent.state.save_state"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::AgentTests.test_hysteresis_idempotence_and_persistence"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "STA-001",
+      "family": "state",
+      "name": "Atomic file persistence and temporal window policy",
+      "computational_purpose": "Atomic file persistence and temporal window policy",
+      "input_contract": "Text output path report type and start date",
+      "output_contract": "Atomic output and bounded report interval",
+      "mathematical_or_logical_operation": "Temporary-file replace and calendar alignment",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "STA-002",
+      "family": "state",
+      "name": "Local ephemeral state store",
+      "computational_purpose": "Local ephemeral state store",
+      "input_contract": "Session key, JSON payload, storage root, and expiry policy.",
+      "output_contract": "Scoped state file or cleanup result.",
+      "mathematical_or_logical_operation": "Scope paths, persist records, expire by policy.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "related independent implementation",
+      "neutral_symbols": [
+        "engine_primitives.agent.state.save_state",
+        "engine_primitives.agent.state.load_state"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::AgentTests.test_hysteresis_idempotence_and_persistence"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "STA-003",
+      "family": "state",
+      "name": "Service facade and workflow state",
+      "computational_purpose": "Service facade and workflow state",
+      "input_contract": "Web request and report definition",
+      "output_contract": "ReportResult or input error",
+      "mathematical_or_logical_operation": "Validation dispatch and artifact routing",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-003",
+      "family": "validation",
+      "name": "Outcome ledger baseline and ablation framework",
+      "computational_purpose": "Outcome ledger baseline and ablation framework",
+      "input_contract": "Prediction sidecar outcomes and seed",
+      "output_contract": "Baseline comparisons and ablation report",
+      "mathematical_or_logical_operation": "Matched random windows seeded reproducibility",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation.",
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-004",
+      "family": "validation",
+      "name": "Regression artifact packaging",
+      "computational_purpose": "Regression artifact packaging",
+      "input_contract": "Fixture inputs and report contexts",
+      "output_contract": "Review pack and fixture data",
+      "mathematical_or_logical_operation": "Deterministic fixture assembly",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-016",
+      "family": "temporal",
+      "name": "Typed multi-clock signal adapter",
+      "computational_purpose": "Typed multi-clock signal adapter",
+      "input_contract": "Events from several declared clocks, baseline, and scores.",
+      "output_contract": "Signals with method family, strength, role, and IDs.",
+      "mathematical_or_logical_operation": "Normalize weights and group stable signal identities.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.temporal.series.TemporalSignal"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::TemporalTests.test_series_channels_and_provenance"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-017",
+      "family": "temporal",
+      "name": "Centered baseline and residual decomposition",
+      "computational_purpose": "Centered baseline and residual decomposition",
+      "input_contract": "Dated role-tagged signals, range, odd window widths.",
+      "output_contract": "Daily raw, structural, trigger, smooth, baseline, residual, contributors.",
+      "mathematical_or_logical_operation": "Sum active signals; centered truncated means; smooth minus baseline.",
+      "configurable_parameters": "Smooth width, baseline width, roles.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Duplicate IDs and invalid widths fail; edge windows truncate.",
+      "complexity": "O(D S log S + D W) upper bound.",
+      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "implementation_maturity": "Implemented",
+      "implemented_scope": "Raw, smooth, baseline, residual, structural and trigger channels.",
+      "implementation_path": "packages/temporal/src/engine_primitives/temporal",
+      "repository_fidelity": "complete implementation",
+      "neutral_symbols": [
+        "engine_primitives.temporal.series.build_series"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::TemporalTests.test_series_channels_and_provenance",
+        "tests/test_mathematical_contracts.py::MathematicalContracts.test_centered_series_and_residual"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": [
+        "semantic_invariants"
+      ]
+    },
+    {
+      "id": "TMP-018",
+      "family": "temporal",
+      "name": "Peak detection with prominence and separation",
+      "computational_purpose": "Peak detection with prominence and separation",
+      "input_contract": "Contiguous residual series and contributor signals.",
+      "output_contract": "Peak windows with prominence and boundary diagnostics.",
+      "mathematical_or_logical_operation": "Detect maxima, prominence, minimum separation, zero crossings.",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "related independent implementation",
+      "neutral_symbols": [
+        "engine_primitives.temporal.series.detect_episodes"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::TemporalTests.test_episode_gap_and_contiguity"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "STA-004",
+      "family": "state",
+      "name": "Finite-state lifecycle with memory",
+      "computational_purpose": "Finite-state lifecycle with memory",
+      "input_contract": "AgentState, unique AgentEvent, hysteresis thresholds.",
+      "output_contract": "Updated two-mode state, IDs, provenance; no episode count.",
+      "mathematical_or_logical_operation": "Clamp additive delta, apply REST/ACTIVE hysteresis.",
+      "configurable_parameters": "Entry/exit thresholds and event delta.",
+      "semantic_invariants": [
+        "Wrap-equivalent inputs have equivalent results."
+      ],
+      "edge_cases_and_failures": "Conflicting repeated event ID is ignored.",
+      "complexity": "O(E) for E prior event IDs.",
+      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Two-mode hysteresis only",
+      "implementation_path": "packages/agent/src/engine_primitives/agent",
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.agent.state.AgentState",
+        "engine_primitives.agent.state.apply_event"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::AgentTests.test_hysteresis_idempotence_and_persistence"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": []
+    },
+    {
+      "id": "REL-014",
+      "family": "relations",
+      "name": "Bounded operation-vector aggregation",
+      "computational_purpose": "Bounded operation-vector aggregation",
+      "input_contract": "Signal source target relation and confidence",
+      "output_contract": "Operation profile coalition counterforce complexity",
+      "mathematical_or_logical_operation": "Source/substrate bias vector arithmetic and compatibility",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-008",
+      "family": "evidence",
+      "name": "Decomposed confidence score",
+      "computational_purpose": "Decomposed confidence score",
+      "input_contract": "Signal exactness, state quality, and calculation-integrity components.",
+      "output_contract": "Decomposed confidence and eligibility.",
+      "mathematical_or_logical_operation": "Weight named components with uncertainty modifiers.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.evidence.synthesis.synthesize"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::EvidenceTests.test_independent_confidence"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-011",
+      "family": "composition",
+      "name": "Multi-clock state fusion",
+      "computational_purpose": "Multi-clock state fusion",
+      "input_contract": "Adapter-supplied cyclic periods, normalized signals, and windows.",
+      "output_contract": "Chapters and convergence composition",
+      "mathematical_or_logical_operation": "Temporal overlap coherence graph and method diversity",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation.",
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-009",
+      "family": "evidence",
+      "name": "Graph-based evidence deduplication",
+      "computational_purpose": "Graph-based evidence deduplication",
+      "input_contract": "Signals and typed anchor links.",
+      "output_contract": "Coherence components and diverse methods.",
+      "mathematical_or_logical_operation": "Construct typed evidence edges and deduplicate support.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation.",
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.evidence.synthesis.synthesize"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::EvidenceTests.test_duplicate_and_contradiction_separate"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-007",
+      "family": "criteria",
+      "name": "Decision provenance with explicit rejection reasons",
+      "computational_purpose": "Decision provenance with explicit rejection reasons",
+      "input_contract": "ClaimEvidence, claim ID, and ClaimPolicy.",
+      "output_contract": "Eligibility state, reasons, IDs; no attempt ledger.",
+      "mathematical_or_logical_operation": "Evaluate group count, confidence, opposition thresholds.",
+      "configurable_parameters": "Minimum groups, confidence floor, opposition ceiling, missing behavior.",
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": "Zero-strength support can pass; missing evidence is explicit.",
+      "complexity": "O(G) plus copied IDs.",
+      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Explicit acceptance/rejection reasons",
+      "implementation_path": "packages/governance/src/engine_primitives/governance",
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.governance.claims.evaluate_claim",
+        "engine_primitives.governance.claims.Eligibility"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::GovernanceTests.test_missing_and_independence",
+        "tests/test_engines.py::GovernanceTests.test_opposition_and_wrong_claim"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": []
+    },
+    {
+      "id": "STA-005",
+      "family": "state",
+      "name": "Machine-readable provenance package",
+      "computational_purpose": "Machine-readable provenance package",
+      "input_contract": "Signals windows candidates and baseline snapshot",
+      "output_contract": "Sidecar with event linkage and daily contributors",
+      "mathematical_or_logical_operation": "Stable IDs structured schema and explicit provenance",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define duplicate, opposing, missing, and provenance-preservation tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-015",
+      "family": "relations",
+      "name": "Prototype topology predicates",
+      "computational_purpose": "Prototype topology predicates",
+      "input_contract": "Signal pairs and state",
+      "output_contract": "Boolean eligibility guesses",
+      "mathematical_or_logical_operation": "Rule predicates",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-012",
+      "family": "composition",
+      "name": "Multi-layer narrative section planner",
+      "computational_purpose": "Multi-layer narrative section planner",
+      "input_contract": "baseline indexes and content blocks",
+      "output_contract": "Ordered contextual sections with traceable inputs; ontology unresolved.",
+      "mathematical_or_logical_operation": "Tier routing motif detection and narrative assembly",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "output_contract",
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-019",
+      "family": "temporal",
+      "name": "Temporal context adapter",
+      "computational_purpose": "Temporal context adapter",
+      "input_contract": "Date, adapter-defined category, and event records.",
+      "output_contract": "Daily and weekly periodic context",
+      "mathematical_or_logical_operation": "Time-window aggregation",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "STA-006",
+      "family": "state",
+      "name": "API facade over local calculation engine",
+      "computational_purpose": "API facade over local calculation engine",
+      "input_contract": "Profile and request",
+      "output_contract": "API state timeline and job output",
+      "mathematical_or_logical_operation": "Input normalization engine import bridge and provenance",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define duplicate, opposing, missing, and provenance-preservation tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-010",
+      "family": "evidence",
+      "name": "Layered expert-system extension",
+      "computational_purpose": "Layered expert-system extension",
+      "input_contract": "Base EIA features and scores",
+      "output_contract": "Additional layers",
+      "mathematical_or_logical_operation": "Rule-based layer assembly",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-005",
+      "family": "validation",
+      "name": "Regression differential harness",
+      "computational_purpose": "Regression differential harness",
+      "input_contract": "Two report output sets",
+      "output_contract": "Difference summary",
+      "mathematical_or_logical_operation": "Structured output comparison",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-020",
+      "family": "temporal",
+      "name": "Unimplemented time-transform specification",
+      "computational_purpose": "Unimplemented time-transform specification",
+      "input_contract": "Proposed baseline and time parameters",
+      "output_contract": "No current scanner output",
+      "mathematical_or_logical_operation": "Documented method charter only",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Conceptual",
+      "implemented_scope": "No executable implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "conceptual proposal",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-011",
+      "family": "evidence",
+      "name": "Unimplemented uncertainty estimation design",
+      "computational_purpose": "Unimplemented uncertainty estimation design",
+      "input_contract": "Proposed relation uncertainty samples",
+      "output_contract": "No verified interval robustness output",
+      "mathematical_or_logical_operation": "Documented plan and limitation",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define selection trace, missing-leaf, and fallback-exhaustion tests.",
+      "implementation_maturity": "Conceptual",
+      "implemented_scope": "No executable implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "conceptual proposal",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-012",
+      "family": "evidence",
+      "name": "Inferred reusable fusion seam",
+      "computational_purpose": "Inferred reusable fusion seam",
+      "input_contract": "Separate clock family arrays",
+      "output_contract": "No unified all_events contract for every family",
+      "mathematical_or_logical_operation": "Observed consumer concatenation and typed synthesis",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Conceptual",
+      "implemented_scope": "No executable implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "conceptual proposal",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-013",
+      "family": "evidence",
+      "name": "Inferred provenance recovery operation",
+      "computational_purpose": "Inferred provenance recovery operation",
+      "input_contract": "Signal intervals and daily series.",
+      "output_contract": "Contributor IDs for each day.",
+      "mathematical_or_logical_operation": "Join signal intervals to dates without losing IDs.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.temporal.series.DayState",
+        "engine_primitives.temporal.series.build_series"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::TemporalTests.test_series_channels_and_provenance"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-008",
+      "family": "criteria",
+      "name": "Versioned feature eligibility registry",
+      "computational_purpose": "Versioned feature eligibility registry",
+      "input_contract": "Feature definitions, versions, flags, and context.",
+      "output_contract": "Eligible features with reasons.",
+      "mathematical_or_logical_operation": "Resolve versioned definitions and activation conditions.",
+      "configurable_parameters": "Version precedence, flags, unknown-key policy.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Unknown versions must not inherit unrelated rules.",
+      "complexity": null,
+      "validation_requirements": "Version and unknown-key tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No independent implementation.",
+      "implementation_path": null,
+      "excluded_ontology": true,
+      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "proposed neutral pattern",
+      "unresolved_fields": [
+        "semantic_invariants",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-014",
+      "family": "evidence",
+      "name": "Multi-family evidence extraction and scoring",
+      "computational_purpose": "Multi-family evidence extraction and scoring",
+      "input_contract": "baseline payload and input-time state",
+      "output_contract": "Evidence records scores and audit metadata",
+      "mathematical_or_logical_operation": "Family weighted scores and confidence modifiers",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-015",
+      "family": "evidence",
+      "name": "Multi-feature convergence scoring",
+      "computational_purpose": "Multi-feature convergence scoring",
+      "input_contract": "Peak diagnostics, typed relation edges, assignment rules, and state records.",
+      "output_contract": "Contextual factors with provenance; category ontology unresolved.",
+      "mathematical_or_logical_operation": "Bounded weighted feature overlap",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "output_contract",
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-009",
+      "family": "criteria",
+      "name": "Weighted node salience",
+      "computational_purpose": "Weighted node salience",
+      "input_contract": "baseline placements relations and angles",
+      "output_contract": "Per-entity prominence tiers",
+      "mathematical_or_logical_operation": "Feature-weighted centrality heuristic",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-021",
+      "family": "temporal",
+      "name": "Time-bin summary utilities",
+      "computational_purpose": "Time-bin summary utilities",
+      "input_contract": "Event and state structures",
+      "output_contract": "Monthly activated domains and annual arc",
+      "mathematical_or_logical_operation": "Weighted bins and tier labels",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "FND-006",
+      "family": "foundations",
+      "name": "Parallel numerical payload implementation",
+      "computational_purpose": "Parallel numerical payload implementation",
+      "input_contract": "baseline data and numerical source",
+      "output_contract": "Backend payload and saved state data",
+      "mathematical_or_logical_operation": "numerical source lookup and relation geometry",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-022",
+      "family": "temporal",
+      "name": "Shared-calendar feature transformation",
+      "computational_purpose": "Shared-calendar feature transformation",
+      "input_contract": "Date, numerical provider, and adapter-defined category.",
+      "output_contract": "Daily derived features and calculation trace.",
+      "mathematical_or_logical_operation": "relation selection periodic-region mapping and block assembly",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Wrap-equivalent inputs have equivalent results."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define periodicity, wrap, zero-period, and phase-boundary tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-013",
+      "family": "composition",
+      "name": "Aggregate context summary",
+      "computational_purpose": "Aggregate context summary",
+      "input_contract": "Daily derived features and adapter-defined topic labels.",
+      "output_contract": "Weather reading and caption",
+      "mathematical_or_logical_operation": "Theme priority and prose assembly",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-014",
+      "family": "composition",
+      "name": "Score-to-report projection",
+      "computational_purpose": "Score-to-report projection",
+      "input_contract": "Variables indexes and baseline payload",
+      "output_contract": "Report context sections",
+      "mathematical_or_logical_operation": "Dimension routing and content selection",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable.",
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VIS-005",
+      "family": "visualization",
+      "name": "Typed multi-entity graph visualization",
+      "computational_purpose": "Typed multi-entity graph visualization",
+      "input_contract": "Pair payload and palette",
+      "output_contract": "SVG relationship map and glyphs",
+      "mathematical_or_logical_operation": "Directed edges midpoint nodes and visual legends",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-015",
+      "family": "composition",
+      "name": "Declarative service catalog",
+      "computational_purpose": "Declarative service catalog",
+      "input_contract": "Report key",
+      "output_contract": "Definition availability and input fields",
+      "mathematical_or_logical_operation": "Registry metadata and availability flag",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-016",
+      "family": "composition",
+      "name": "Prompt pack assembly",
+      "computational_purpose": "Prompt pack assembly",
+      "input_contract": "Report page context",
+      "output_contract": "Prompt groups and text",
+      "mathematical_or_logical_operation": "Static grouping and template composition",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-006",
+      "family": "validation",
+      "name": "Release readiness packaging",
+      "computational_purpose": "Release readiness packaging",
+      "input_contract": "Fixture suite and output directory",
+      "output_contract": "Baseline manifest and review pack",
+      "mathematical_or_logical_operation": "Test result aggregation and artifact fingerprints",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-007",
+      "family": "validation",
+      "name": "Canonical data model with validation",
+      "computational_purpose": "Canonical data model with validation",
+      "input_contract": "Raw angle labels and formula outputs",
+      "output_contract": "Canonical typed records",
+      "mathematical_or_logical_operation": "Alias normalization and dataclass serialization",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "EVD-016",
+      "family": "evidence",
+      "name": "Explicit capability registry",
+      "computational_purpose": "Explicit capability registry",
+      "input_contract": "Method definitions, versions, and activation flags.",
+      "output_contract": "Selectable method metadata and inactive reasons.",
+      "mathematical_or_logical_operation": "Insert and resolve registry entries by version/status.",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "implemented prerequisite only",
+      "neutral_symbols": [
+        "engine_primitives.core.contracts.MethodologyProfile",
+        "engine_primitives.governance.claims.ClaimPolicy"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::GovernanceTests.test_allowed_with_conflict_recorded"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-010",
+      "family": "criteria",
+      "name": "Feature query and score utility library",
+      "computational_purpose": "Feature query and score utility library",
+      "input_contract": "Typed payload and feature-query parameters.",
+      "output_contract": "Selected feature or computed score with trace.",
+      "mathematical_or_logical_operation": "Evaluate query predicates, distances, counts, and thresholds.",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No implementation of this target contract.",
+      "implementation_path": null,
+      "repository_fidelity": "related independent implementation",
+      "neutral_symbols": [
+        "engine_primitives.relations.graph.relation_matches",
+        "engine_primitives.criteria.ranking.rank"
+      ],
+      "test_assertions": [
+        "tests/test_engines.py::RelationTests.test_wrap_boundary_and_components",
+        "tests/test_engines.py::CriteriaTests.test_rank_and_pool_trace"
+      ],
+      "related_implementation_only": true,
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-017",
+      "family": "composition",
+      "name": "Polymorphic evidence-to-report adapters",
+      "computational_purpose": "Polymorphic evidence-to-report adapters",
+      "input_contract": "Location evidence and content pack",
+      "output_contract": "Section contexts and technical appendix",
+      "mathematical_or_logical_operation": "Evidence ID routing and draft fallback",
+      "configurable_parameters": null,
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Define selection trace, missing-leaf, and fallback-exhaustion tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-018",
+      "family": "composition",
+      "name": "Deterministic batch publishing",
+      "computational_purpose": "Deterministic batch publishing",
+      "input_contract": "Date window signs and card templates",
+      "output_contract": "Grid assets and briefing frames",
+      "mathematical_or_logical_operation": "Date expansion HTML parsing and layout measurement",
+      "configurable_parameters": null,
+      "semantic_invariants": [],
+      "edge_cases_and_failures": null,
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "configurable_parameters",
+        "semantic_invariants",
+        "edge_cases_and_failures",
+        "complexity"
+      ]
+    },
+    {
+      "id": "CRT-011",
+      "family": "criteria",
+      "name": "Two-pass ranked selection under per-entity, per-family, and per-type diversity caps",
+      "computational_purpose": "Two-pass ranked selection under per-entity, per-family, and per-type diversity caps; second pass fills remaining slots.",
+      "input_contract": "Ranked candidates with entity, family, and type labels.",
+      "output_contract": "Ordered diverse subset and rejection trace.",
+      "mathematical_or_logical_operation": "Two-pass capped selection; second pass relaxes named caps.",
+      "configurable_parameters": "Limit and per-label caps.",
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": "Tie order, exhausted pool, and cap relaxation.",
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-019",
+      "family": "composition",
+      "name": "Hierarchical content lookup that prefers named-specific leaves, then generic strength, then global fallback, failing when no structured fallback exists",
+      "computational_purpose": "Hierarchical content lookup that prefers named-specific leaves, then generic strength, then global fallback, failing when no structured fallback exists.",
+      "input_contract": "Specific and generic content keys plus fallback table.",
+      "output_contract": "First eligible leaf or explicit exhaustion.",
+      "mathematical_or_logical_operation": "Search an ordered specificity lattice.",
+      "configurable_parameters": "Precedence and fallback levels.",
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": "Missing structured fallback fails.",
+      "complexity": null,
+      "validation_requirements": "Define selection trace, missing-leaf, and fallback-exhaustion tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-008",
+      "family": "validation",
+      "name": "Recursive inspection of nested output records against a prohibited vocabulary, coupled to schema and score checks",
+      "computational_purpose": "Recursive inspection of nested output records against a prohibited vocabulary, coupled to schema and score checks.",
+      "input_contract": "Nested output records, vocabulary policy, schema.",
+      "output_contract": "Violation paths and pass/fail decision.",
+      "mathematical_or_logical_operation": "Recursively inspect structured records.",
+      "configurable_parameters": "Vocabulary and schema policy.",
+      "semantic_invariants": [
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": "Nested lists and missing fields remain visible.",
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-020",
+      "family": "composition",
+      "name": "Manifest-or-filename discovery, class-based HTML extraction, required-set completeness gate, and deterministic batch layout",
+      "computational_purpose": "Manifest-or-filename discovery, class-based HTML extraction, required-set completeness gate, and deterministic batch layout.",
+      "input_contract": "Manifest or files, required categories, structured HTML.",
+      "output_contract": "Completeness result and deterministic grid.",
+      "mathematical_or_logical_operation": "Discover, extract, gate completeness, lay out records.",
+      "configurable_parameters": "Discovery rules, selectors, required set.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Missing or duplicate required records.",
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "semantic_invariants",
+        "complexity"
+      ]
+    },
+    {
+      "id": "VAL-009",
+      "family": "validation",
+      "name": "Extract selected window fields from generated HTML into a structured review ledger with blank human-coded outcome fields",
+      "computational_purpose": "Extract selected window fields from generated HTML into a structured review ledger with blank human-coded outcome fields.",
+      "input_contract": "Generated HTML and extraction policy.",
+      "output_contract": "Structured review ledger with blank human-coded outcomes.",
+      "mathematical_or_logical_operation": "Extract selected fields into stable rows.",
+      "configurable_parameters": "Selectors and row identity.",
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation.",
+        "Event identity, order, and interval boundaries remain explicit."
+      ],
+      "edge_cases_and_failures": "Missing markers and malformed HTML.",
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "REL-016",
+      "family": "relations",
+      "name": "Memoize derived node attributes and pairwise edge reasons across repeated graph builds within one run",
+      "computational_purpose": "Memoize derived node attributes and pairwise edge reasons across repeated graph builds within one run.",
+      "input_contract": "Graph inputs and calculation-context key.",
+      "output_contract": "Cached node attributes and pairwise edge reasons.",
+      "mathematical_or_logical_operation": "Memoize node and pair derivations within one run.",
+      "configurable_parameters": "Cache key and invalidation rule.",
+      "semantic_invariants": [
+        "Required edge direction and type survive transformation."
+      ],
+      "edge_cases_and_failures": "Stale context and key collisions.",
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-021",
+      "family": "composition",
+      "name": "Separately construct blend grammar, operating tension, pressure cascade, misread lenses, context statements, restoration matrix and evidence appendix",
+      "computational_purpose": "Separately construct blend grammar, operating tension, pressure cascade, misread lenses, context statements, restoration matrix and evidence appendix.",
+      "input_contract": "Typed evidence and seven projection slots.",
+      "output_contract": "Seven separate intermediate projections with source links.",
+      "mathematical_or_logical_operation": "Build distinct projections without collapsing semantics.",
+      "configurable_parameters": "Projection schema and precedence.",
+      "semantic_invariants": [
+        "Confidence and magnitude remain distinct; opposition is preserved."
+      ],
+      "edge_cases_and_failures": "Missing and contradictory evidence.",
+      "complexity": null,
+      "validation_requirements": "Define frame, unit, wrap, and degenerate-geometry tests.",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "No executable implementation in this repository.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "research_evidence_status": "Research lead not revalidated here.",
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-023",
+      "family": "temporal",
+      "name": "Weight an interval event by its local peak, entry, exit or continuing status, then select a bounded set of salient events and domains per period",
+      "computational_purpose": "Weight an interval event by its local peak, entry, exit or continuing status, then select a bounded set of salient events and domains per period.",
+      "input_contract": "Interval events, local bins, relevance policy.",
+      "output_contract": "Bounded event and category lists per bin.",
+      "mathematical_or_logical_operation": "Score peak, entry, exit, or continuation locally.",
+      "configurable_parameters": "Local-role weights and selection cap.",
+      "semantic_invariants": [
+        "Event identity, order, and interval boundaries remain explicit.",
+        "Score components and normalization basis remain inspectable."
+      ],
+      "edge_cases_and_failures": "Spanning events and ties.",
+      "complexity": null,
+      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "CMP-022",
+      "family": "composition",
+      "name": "Transform context sections into an intermediate document with named parity requirements for later rendering",
+      "computational_purpose": "Transform context sections into an intermediate document with named parity requirements for later rendering.",
+      "input_contract": "Typed context sections and parity requirements.",
+      "output_contract": "Document tree with required-field trace.",
+      "mathematical_or_logical_operation": "Map sections to nodes and check parity.",
+      "configurable_parameters": "Required-field manifest.",
+      "semantic_invariants": [
+        "Selection and presentation retain an input trace."
+      ],
+      "edge_cases_and_failures": "Missing or duplicate required fields.",
+      "complexity": null,
+      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
+      "implementation_maturity": "Specified",
+      "implemented_scope": "No stable independent implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "specification only",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "complexity"
+      ]
+    },
+    {
+      "id": "TMP-024",
+      "family": "temporal",
+      "name": "Retain considered but rejected peak indices, prominences and rejection reasons for audit and counterfactual replay",
+      "computational_purpose": "Retain considered but rejected peak indices, prominences and rejection reasons for audit and counterfactual replay.",
+      "input_contract": "Considered peak indices, prominence, rejection decisions.",
+      "output_contract": "Rejected-candidate diagnostic records.",
+      "mathematical_or_logical_operation": "Retain all considered peaks and reasons.",
+      "configurable_parameters": "Prominence and separation policy.",
+      "semantic_invariants": [],
+      "edge_cases_and_failures": "Rejected peaks remain traceable.",
+      "complexity": null,
+      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
+      "implementation_maturity": "Conceptual",
+      "implemented_scope": "No executable implementation.",
+      "implementation_path": null,
+      "repository_fidelity": "conceptual proposal",
+      "neutral_symbols": [],
+      "test_assertions": [],
+      "contract_basis": "target specification",
+      "unresolved_fields": [
+        "semantic_invariants",
+        "complexity"
+      ]
+    }
+  ],
+  "contract_review": {
+    "records_reviewed": 130,
+    "fidelity_categories": {
+      "implemented prerequisite only": 15,
+      "specification only": 95,
+      "complete implementation": 2,
+      "related independent implementation": 8,
+      "genuine partial implementation": 6,
+      "conceptual proposal": 4
+    },
+    "unresolved_field_counts": {
+      "configurable_parameters": 99,
+      "semantic_invariants": 48,
+      "edge_cases_and_failures": 99,
+      "complexity": 122,
+      "output_contract": 4
+    },
+    "excluded_ontologies_with_specified_patterns": 13
+  }
+}

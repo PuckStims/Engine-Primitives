@@ -125,17 +125,17 @@ Related executable code is recorded separately from implementation of the target
 ## TMP-009 — Deterministic cyclic scheduler
 
 - Purpose: Deterministic cyclic scheduler
-- Inputs: Epoch, positive cycle length, phase policy, and interval.
-- Outputs: Ordered segments with exact boundaries.
-- Operation: Map time to phase and emit ordered segments.
-- Parameters: Period, phase, segment order, closure.
-- Invariants: Unresolved.
-- Edge cases and failure: Zero period and adjacent-boundary overlap.
-- Complexity: Not established.
-- Validation: Periodicity and partition properties.
-- Maturity: Specified
-- Repository fidelity: specification only
-- Unresolved fields: semantic_invariants, complexity
+- Inputs: Integer or Fraction epoch/coordinate, positive Fraction period, ordered positive phase weights summing exactly to one, and a half-open query interval.
+- Outputs: Phase at a coordinate or ordered clipped segments with cycle/phase indices and exact rational boundaries.
+- Operation: Floor-map a coordinate into a cycle, scan cumulative phase offsets, and partition the query at phase boundaries.
+- Parameters: Epoch, period, caller-defined phase names/order/weights; half-open boundary policy is explicit in this reference.
+- Invariants: Periodic labels repeat every period; emitted segments cover the query exactly without gaps or overlap.
+- Edge cases and failure: Zero/negative period, invalid weight sum, duplicate phase names, unsupported float input and reversed query raise ValueError; zero-length query emits no segments.
+- Complexity: `phase_at` O(K) for K phases; `segments` O(SK) for S emitted segments.
+- Validation: `mechanisms/TMP-009/test_reference.py` and `tests/test_extraction_008.py` use synthetic exact-arithmetic assertions and isolated copy tests.
+- Maturity: Experimental
+- Repository fidelity: new independent reference for the neutral scheduling pattern; no historical behavioral parity claimed
+- Unresolved fields: calendar/time-zone adapters, alternative boundary/rounding policies, hierarchical subdivision
 
 ## TMP-010 — Hierarchical cyclic interval generator
 
@@ -260,17 +260,17 @@ Related executable code is recorded separately from implementation of the target
 ## TMP-018 — Peak detection with prominence and separation
 
 - Purpose: Peak detection with prominence and separation
-- Inputs: Contiguous residual series and contributor signals.
-- Outputs: Peak windows with prominence and boundary diagnostics.
-- Operation: Detect maxima, prominence, minimum separation, zero crossings.
-- Parameters: Unresolved.
-- Invariants: Unresolved.
-- Edge cases and failure: Unresolved.
-- Complexity: Not established.
-- Validation: Expected outputs and failure boundaries remain to be specified.
-- Maturity: Specified
-- Repository fidelity: related independent implementation
-- Unresolved fields: configurable_parameters, semantic_invariants, edge_cases_and_failures, complexity
+- Inputs: Finite positive/negative numeric series with optional None gaps; nonnegative prominence floor and positive minimum separation.
+- Outputs: Accepted positive peak decisions and all considered local maxima with heights, prominence, bases, plateau bounds and rejection reasons.
+- Operation: Find interior positive maxima in each contiguous run, compute bounded left/right minima until greater-or-equal samples, filter by prominence, then select greedily by prominence/height/index subject to separation.
+- Parameters: Prominence threshold, separation in sample indices; gap-splitting, positive-peak and plateau-midpoint policies are fixed in this reference.
+- Invariants: Missing gaps are not zero; rejected candidates remain in the trace; ties are deterministic.
+- Edge cases and failure: Endpoints are not candidates; nonfinite/bool samples and invalid thresholds raise ValueError. Full peak windows, zero crossings, contributor linkage and gradients remain unimplemented.
+- Complexity: Worst-case O(N²) prominence scanning plus O(P log P) sorting of P peaks.
+- Validation: `mechanisms/TMP-018/test_reference.py` and `tests/test_extraction_008.py` cover synthetic decisions and isolated extraction.
+- Maturity: Experimental
+- Repository fidelity: new independent partial reference; no equivalence to the historical quarantined window engine claimed
+- Unresolved fields: window boundaries, zero crossings, signal contributors, historical numeric parity
 
 ## TMP-019 — Temporal context adapter
 
@@ -350,14 +350,14 @@ Related executable code is recorded separately from implementation of the target
 ## TMP-024 — Retain considered but rejected peak indices, prominences and rejection reasons for audit and counterfactual replay
 
 - Purpose: Retain considered but rejected peak indices, prominences and rejection reasons for audit and counterfactual replay.
-- Inputs: Considered peak indices, prominence, rejection decisions.
-- Outputs: Rejected-candidate diagnostic records.
-- Operation: Retain all considered peaks and reasons.
-- Parameters: Prominence and separation policy.
-- Invariants: Unresolved.
-- Edge cases and failure: Rejected peaks remain traceable.
-- Complexity: Not established.
-- Validation: Expected outputs and failure boundaries remain to be specified.
-- Maturity: Conceptual
-- Repository fidelity: conceptual proposal
-- Unresolved fields: semantic_invariants, complexity
+- Inputs: Local maxima considered by the independent TMP-018 reference and the supplied prominence/separation policy.
+- Outputs: Immutable PeakDecision records for accepted and rejected candidates; each rejection names a threshold or selected blocking peak.
+- Operation: Preserve every considered maximum after deterministic filtering instead of discarding rejected candidates.
+- Parameters: Prominence floor and minimum separation, shared with the reference detector.
+- Invariants: `accepted` is a subset of `considered`; every considered candidate has exactly one decision and reason.
+- Edge cases and failure: Endpoints and nonpositive maxima are outside the candidate set; counterfactual replay and full historical diagnostics remain unimplemented.
+- Complexity: O(P) trace storage for P considered peaks, in addition to detection cost.
+- Validation: `mechanisms/TMP-018/test_reference.py::PeakReferenceTests` checks retained rejected decisions and reasons.
+- Maturity: Experimental
+- Repository fidelity: new experimental realization of a conceptual diagnostic; no original executable counterpart to match
+- Unresolved fields: counterfactual replay and candidate-generation transparency for excluded endpoints/nonpositive maxima

@@ -1,5 +1,7 @@
 # Architecture
 
+This repository is a compositional resource library. The installable package graph below describes one set of implementations; it is not a required runtime architecture for mechanisms in `mechanisms/` or `research/`. Copyable references can stand alone, and future projects may adapt them without depending on EnginePrimitives.
+
 The packages use Python 3.11+ and standard-library runtime code. Each package has its own pyproject.toml and bundled standard-library build backend.
 
 Dependency graph:
@@ -11,6 +13,8 @@ Dependency graph:
     all component packages -> demos
 
 No component imports demos. No runtime package reads the mechanism registry, research notes, or a sibling source tree. Calculation, eligibility policy, composition, and presentation are separate APIs.
+
+Optional composition examples test interoperability without defining a flagship workflow. The evidence package currently imports Relations for shared-origin graph grouping; this optional bridge is a candidate for separation when that boundary is next changed. Mechanism collections preserve variants and counterexamples independently of package consolidation.
 
 Computational boundaries:
 

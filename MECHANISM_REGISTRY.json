@@ -2,11 +2,11 @@
   "schema_version": "1.1",
   "scope": "independent computational contracts and explicitly deferred capabilities",
   "counts": {
-    "Specified": 91,
+    "Specified": 87,
     "Implemented": 3,
     "Partially implemented": 11,
-    "Experimental": 21,
-    "Conceptual": 4
+    "Experimental": 26,
+    "Conceptual": 3
   },
   "families": {
     "foundations": 6,
@@ -934,27 +934,43 @@
       "family": "temporal",
       "name": "Deterministic cyclic scheduler",
       "computational_purpose": "Deterministic cyclic scheduler",
-      "input_contract": "Epoch, positive cycle length, phase policy, and interval.",
-      "output_contract": "Ordered segments with exact boundaries.",
-      "mathematical_or_logical_operation": "Map time to phase and emit ordered segments.",
-      "configurable_parameters": "Period, phase, segment order, closure.",
-      "semantic_invariants": [],
-      "edge_cases_and_failures": "Zero period and adjacent-boundary overlap.",
-      "complexity": null,
-      "validation_requirements": "Periodicity and partition properties.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No independent implementation.",
-      "implementation_path": null,
+      "input_contract": "Integer or Fraction epoch and query coordinates; positive Fraction period; ordered positive phase weights summing exactly to one.",
+      "output_contract": "Phase at a coordinate or exact, ordered, clipped segments covering a half-open query interval.",
+      "mathematical_or_logical_operation": "Floor-map to a cycle and scan cumulative exact phase offsets; partition at boundaries.",
+      "configurable_parameters": "Caller chooses epoch, period, phase names/order/weights; this variant fixes half-open closure.",
+      "semantic_invariants": [
+        "Labels repeat every period.",
+        "Segments partition the requested interval without gaps or overlap."
+      ],
+      "edge_cases_and_failures": "Invalid period/weights/names/input types and reversed query raise ValueError; zero-length query returns empty.",
+      "complexity": "O(K) phase lookup and O(SK) partition for K phases and S segments.",
+      "validation_requirements": "mechanisms/TMP-009/test_reference.py::CyclicScheduleTests; tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "Exact rational cyclic phase lookup and half-open interval partition; calendar conversion, historical period rules and hierarchy absent.",
+      "implementation_path": "mechanisms/TMP-009/reference.py",
       "excluded_ontology": true,
-      "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
-      "repository_fidelity": "specification only",
-      "neutral_symbols": [],
-      "test_assertions": [],
-      "contract_basis": "proposed neutral pattern",
-      "unresolved_fields": [
-        "semantic_invariants",
-        "complexity"
-      ]
+      "ontology_policy": "Original fixed domain rules are excluded; caller supplies all phase names, weights, units and meanings.",
+      "repository_fidelity": "experimental implementation",
+      "neutral_symbols": [
+        "Phase",
+        "Segment",
+        "CyclicSchedule",
+        "CyclicSchedule.phase_at",
+        "CyclicSchedule.segments"
+      ],
+      "test_assertions": [
+        "mechanisms/TMP-009/test_reference.py::CyclicScheduleTests",
+        "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots"
+      ],
+      "contract_basis": "new experimental neutral reference",
+      "unresolved_fields": [],
+      "resource_paths": [
+        "mechanisms/TMP-009/README.md",
+        "mechanisms/TMP-009/reference.py"
+      ],
+      "portability": "standalone directory; standard library only; isolated copy test",
+      "validation_scope": "synthetic algorithmic tests; no historical parity or empirical validation",
+      "remaining_target_requirements": "Calendar/time-zone adapters, alternate phase policies, hierarchical subdivision and original behavioral parity."
     },
     {
       "id": "REL-011",
@@ -2498,32 +2514,39 @@
       "family": "temporal",
       "name": "Peak detection with prominence and separation",
       "computational_purpose": "Peak detection with prominence and separation",
-      "input_contract": "Contiguous residual series and contributor signals.",
-      "output_contract": "Peak windows with prominence and boundary diagnostics.",
-      "mathematical_or_logical_operation": "Detect maxima, prominence, minimum separation, zero crossings.",
-      "configurable_parameters": null,
-      "semantic_invariants": [],
-      "edge_cases_and_failures": null,
-      "complexity": null,
-      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No implementation of this target contract.",
-      "implementation_path": null,
-      "repository_fidelity": "related independent implementation",
+      "input_contract": "Finite numeric series with optional None gaps, nonnegative prominence floor and positive integer separation.",
+      "output_contract": "Accepted and considered PeakDecision records with bases, plateau span, prominence and reasons; no windows.",
+      "mathematical_or_logical_operation": "Find positive interior maxima per contiguous run, scan minima until greater-or-equal samples, filter by threshold, greedily separate by prominence/height/index.",
+      "configurable_parameters": "Prominence threshold and index separation; positive-peak, plateau-midpoint and gap-split policies fixed in this variant.",
+      "semantic_invariants": [
+        "None is missing, not zero.",
+        "Every considered local maximum retains an explicit decision."
+      ],
+      "edge_cases_and_failures": "Endpoints and nonpositive maxima are not candidates; malformed/nonfinite input and invalid policy raise ValueError.",
+      "complexity": "Worst-case O(N²) prominence scanning plus O(P log P) peak sorting.",
+      "validation_requirements": "mechanisms/TMP-018/test_reference.py::PeakReferenceTests; tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "Positive-residual local maxima, explicit prominence and separation policy, with a complete trace of considered maxima; full windows/zero crossings absent.",
+      "implementation_path": "mechanisms/TMP-018/reference.py",
+      "repository_fidelity": "experimental implementation",
       "neutral_symbols": [
-        "engine_primitives.temporal.series.detect_episodes"
+        "PeakDecision",
+        "PeakAnalysis",
+        "analyze_peaks"
       ],
       "test_assertions": [
-        "tests/test_engines.py::TemporalTests.test_episode_gap_and_contiguity"
+        "mechanisms/TMP-018/test_reference.py::PeakReferenceTests",
+        "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots"
       ],
-      "related_implementation_only": true,
-      "contract_basis": "target specification",
-      "unresolved_fields": [
-        "configurable_parameters",
-        "semantic_invariants",
-        "edge_cases_and_failures",
-        "complexity"
-      ]
+      "contract_basis": "new experimental neutral reference",
+      "unresolved_fields": [],
+      "resource_paths": [
+        "mechanisms/TMP-018/README.md",
+        "mechanisms/TMP-018/reference.py"
+      ],
+      "portability": "standalone directory; standard library only; isolated copy test",
+      "validation_scope": "synthetic algorithmic tests; no historical parity or empirical validation",
+      "remaining_target_requirements": "Zero-crossing windows, contributor linkage, gradients, full historical parity and optimized prominence scan."
     },
     {
       "id": "STA-004",
@@ -3549,26 +3572,42 @@
       "family": "criteria",
       "name": "Two-pass ranked selection under per-entity, per-family, and per-type diversity caps",
       "computational_purpose": "Two-pass ranked selection under per-entity, per-family, and per-type diversity caps; second pass fills remaining slots.",
-      "input_contract": "Ranked candidates with entity, family, and type labels.",
-      "output_contract": "Ordered diverse subset and rejection trace.",
-      "mathematical_or_logical_operation": "Two-pass capped selection; second pass relaxes named caps.",
-      "configurable_parameters": "Limit and per-label caps.",
+      "input_contract": "Unique candidate IDs, finite scores and optional caller-supplied dimension labels; positive limit, nonnegative per-label caps and relaxed dimensions.",
+      "output_contract": "Ordered selected subset, immutable per-pass decision trace, final label counts and exhausted flag.",
+      "mathematical_or_logical_operation": "Sort by descending score then ID; strict greedy pass; reconsider unselected candidates in rank order while waiving configured dimension caps only.",
+      "configurable_parameters": "Selection limit, per-label caps and relaxed dimensions; unknown labels are uncapped in this reference.",
       "semantic_invariants": [
-        "Score components and normalization basis remain inspectable."
+        "Nonrelaxed caps remain enforced in both passes.",
+        "Each selected ID occurs once; score values are not normalized."
       ],
-      "edge_cases_and_failures": "Tie order, exhausted pool, and cap relaxation.",
-      "complexity": null,
-      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No stable independent implementation.",
-      "implementation_path": null,
-      "repository_fidelity": "specification only",
-      "neutral_symbols": [],
-      "test_assertions": [],
-      "contract_basis": "target specification",
-      "unresolved_fields": [
-        "complexity"
-      ]
+      "edge_cases_and_failures": "Malformed IDs, labels, scores, caps and duplicate IDs raise ValueError; empty/exhausted pools return explicit exhausted state.",
+      "complexity": "O(N log N + NL log L) time and O(NL + N) space for N candidates and up to L labels per candidate.",
+      "validation_requirements": "mechanisms/CRT-011/test_reference.py::DiversitySelectionTests; tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "Deterministic two-pass ranked selection under caller-supplied per-label caps, with trace and explicit relaxation; no ontology or score normalization.",
+      "implementation_path": "mechanisms/CRT-011/reference.py",
+      "repository_fidelity": "experimental implementation",
+      "neutral_symbols": [
+        "Candidate",
+        "DiversityPolicy",
+        "CapConstraint",
+        "SelectionDecision",
+        "SelectionResult",
+        "select_diverse"
+      ],
+      "test_assertions": [
+        "mechanisms/CRT-011/test_reference.py::DiversitySelectionTests",
+        "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots"
+      ],
+      "contract_basis": "new experimental neutral reference",
+      "unresolved_fields": [],
+      "resource_paths": [
+        "mechanisms/CRT-011/README.md",
+        "mechanisms/CRT-011/reference.py"
+      ],
+      "portability": "standalone directory; standard library only; isolated copy test",
+      "validation_scope": "synthetic algorithmic tests; no historical parity or empirical validation",
+      "remaining_target_requirements": "Historical parity, alternative unknown-label policy, cap relaxation strategy variants and cross-domain evaluation."
     },
     {
       "id": "CMP-019",
@@ -3601,26 +3640,44 @@
       "family": "validation",
       "name": "Recursive inspection of nested output records against a prohibited vocabulary, coupled to schema and score checks",
       "computational_purpose": "Recursive inspection of nested output records against a prohibited vocabulary, coupled to schema and score checks.",
-      "input_contract": "Nested output records, vocabulary policy, schema.",
-      "output_contract": "Violation paths and pass/fail decision.",
-      "mathematical_or_logical_operation": "Recursively inspect structured records.",
-      "configurable_parameters": "Vocabulary and schema policy.",
+      "input_contract": "JSON-like nested record and nonempty caller-supplied vocabulary policy with key-scan and case flags.",
+      "output_contract": "Deterministic path-only violation records and allowed state; optional typed VocabularyViolation on enforcement.",
+      "mathematical_or_logical_operation": "Recursively visit strings in sorted-key order and match vocabulary terms by substring; no fixed vocabulary.",
+      "configurable_parameters": "Terms, key scanning and case sensitivity; schema and score policy are outside this subset.",
       "semantic_invariants": [
-        "Score components and normalization basis remain inspectable."
+        "Inputs are not mutated.",
+        "Missing and zero are distinct; diagnostics do not include matched text excerpts."
       ],
-      "edge_cases_and_failures": "Nested lists and missing fields remain visible.",
-      "complexity": null,
-      "validation_requirements": "Define tie, missing-feature, weight, and normalization tests.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No stable independent implementation.",
-      "implementation_path": null,
-      "repository_fidelity": "specification only",
-      "neutral_symbols": [],
-      "test_assertions": [],
-      "contract_basis": "target specification",
+      "edge_cases_and_failures": "Nonfinite values, unsupported objects, nonstring keys and cycles raise ValueError; substring false positives remain possible.",
+      "complexity": "O(NT) visited content units times terms, excluding substring search cost; O(D+V) auxiliary space for depth D and V violations.",
+      "validation_requirements": "mechanisms/VAL-008/test_reference.py::VocabularyReferenceTests; tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "Recursive inspection of JSON-like records against caller-supplied vocabulary with path-only diagnostics; schema and score checks absent.",
+      "implementation_path": "mechanisms/VAL-008/reference.py",
+      "repository_fidelity": "experimental implementation",
+      "neutral_symbols": [
+        "VocabularyPolicy",
+        "Violation",
+        "ScanResult",
+        "VocabularyViolation",
+        "inspect_record",
+        "enforce_record"
+      ],
+      "test_assertions": [
+        "mechanisms/VAL-008/test_reference.py::VocabularyReferenceTests",
+        "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots"
+      ],
+      "contract_basis": "new experimental neutral reference",
       "unresolved_fields": [
-        "complexity"
-      ]
+        "schema and score checks"
+      ],
+      "resource_paths": [
+        "mechanisms/VAL-008/README.md",
+        "mechanisms/VAL-008/reference.py"
+      ],
+      "portability": "standalone directory; standard library only; isolated copy test",
+      "validation_scope": "synthetic algorithmic tests; no historical parity or empirical validation",
+      "remaining_target_requirements": "Schema validation, score consistency checks, explicit false-positive strategy and historical parity."
     },
     {
       "id": "CMP-020",
@@ -3786,25 +3843,39 @@
       "family": "temporal",
       "name": "Retain considered but rejected peak indices, prominences and rejection reasons for audit and counterfactual replay",
       "computational_purpose": "Retain considered but rejected peak indices, prominences and rejection reasons for audit and counterfactual replay.",
-      "input_contract": "Considered peak indices, prominence, rejection decisions.",
-      "output_contract": "Rejected-candidate diagnostic records.",
-      "mathematical_or_logical_operation": "Retain all considered peaks and reasons.",
-      "configurable_parameters": "Prominence and separation policy.",
-      "semantic_invariants": [],
-      "edge_cases_and_failures": "Rejected peaks remain traceable.",
-      "complexity": null,
-      "validation_requirements": "Expected outputs and failure boundaries remain to be specified.",
-      "implementation_maturity": "Conceptual",
-      "implemented_scope": "No executable implementation.",
-      "implementation_path": null,
-      "repository_fidelity": "conceptual proposal",
-      "neutral_symbols": [],
-      "test_assertions": [],
-      "contract_basis": "target specification",
-      "unresolved_fields": [
-        "semantic_invariants",
-        "complexity"
-      ]
+      "input_contract": "Considered positive local maxima and prominence/separation decisions from the TMP-018 reference.",
+      "output_contract": "Immutable considered records with acceptance or explicit rejection reason and blocker where relevant.",
+      "mathematical_or_logical_operation": "Retain each considered peak after filtering instead of discarding rejected candidates.",
+      "configurable_parameters": "Same prominence and separation policy as the linked reference.",
+      "semantic_invariants": [
+        "Accepted records are a subset of considered records.",
+        "Each considered record has one decision and reason."
+      ],
+      "edge_cases_and_failures": "Excluded endpoints and nonpositive maxima are not traced; counterfactual replay is absent.",
+      "complexity": "O(P) trace storage in addition to detection for P considered peaks.",
+      "validation_requirements": "mechanisms/TMP-018/test_reference.py::PeakReferenceTests.test_prominence_and_separation_trace; mechanisms/TMP-018/test_reference.py::PeakReferenceTests.test_threshold_plateau_and_deterministic_tie",
+      "implementation_maturity": "Experimental",
+      "implemented_scope": "Considered peak records retain acceptance/rejection, prominence and explicit reason; counterfactual replay absent.",
+      "implementation_path": "mechanisms/TMP-018/reference.py",
+      "repository_fidelity": "experimental implementation",
+      "neutral_symbols": [
+        "PeakDecision",
+        "PeakAnalysis",
+        "analyze_peaks"
+      ],
+      "test_assertions": [
+        "mechanisms/TMP-018/test_reference.py::PeakReferenceTests.test_prominence_and_separation_trace",
+        "mechanisms/TMP-018/test_reference.py::PeakReferenceTests.test_threshold_plateau_and_deterministic_tie"
+      ],
+      "contract_basis": "new experimental neutral reference",
+      "unresolved_fields": [],
+      "resource_paths": [
+        "mechanisms/TMP-018/README.md",
+        "mechanisms/TMP-018/reference.py"
+      ],
+      "portability": "standalone directory; standard library only; isolated copy test",
+      "validation_scope": "synthetic algorithmic tests; no historical parity or empirical validation",
+      "remaining_target_requirements": "Counterfactual replay and trace of excluded endpoints/nonpositive maxima."
     }
   ],
   "contract_review": {

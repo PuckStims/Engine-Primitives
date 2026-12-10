@@ -1,0 +1,87 @@
+{
+  "schema_version": "1.0",
+  "directive": "008",
+  "baseline_commit": "e636b5ceb768b8ac1393c3237a67b34cbe6aaf74",
+  "repository_role": "mechanism collection; no mandatory shared runtime",
+  "pilot_directories": [
+    "TMP-009",
+    "TMP-018",
+    "VAL-008",
+    "CRT-011"
+  ],
+  "pilot_standalone_tests": {
+    "TMP-009": 3,
+    "TMP-018": 3,
+    "VAL-008": 3,
+    "CRT-011": 8
+  },
+  "pilot_test_environment": "python -I -S; mechanism directory only",
+  "repository_tests": {
+    "source_passed": 37,
+    "installed_package_passed": 37,
+    "expected_failures": 0
+  },
+  "extractability": {
+    "isolated_copy_test": "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots",
+    "site_packages_disabled": true,
+    "engine_primitives_imports_in_pilots": 0
+  },
+  "archival_reconciliation": {
+    "prior_ids_accounted_for": 130,
+    "provisional_leads": 7,
+    "full_semantic_closure_claimed": false
+  },
+  "registry_maturity": {
+    "Specified": 87,
+    "Implemented": 3,
+    "Partially implemented": 11,
+    "Experimental": 26,
+    "Conceptual": 3
+  },
+  "registry_fidelity": {
+    "implemented prerequisite only": 13,
+    "specification only": 89,
+    "complete implementation": 3,
+    "genuine partial implementation": 11,
+    "related independent implementation": 6,
+    "experimental implementation": 5,
+    "conceptual proposal": 3
+  },
+  "targeted_neutrality_hits": [],
+  "affected_artifact_sha256": {
+    "ENGINEERING_BACKLOG.json": "e916d3c1cce3830afb58fb3c67a46b564ae6a5e8940fc30f629bfee41e602932",
+    "IMPLEMENTATION_FIDELITY.json": "280d87eda64f5952aeb681f756b18dd454b1bffafd8689b7cf375cb83636b788",
+    "MECHANISM_DEPENDENCIES.json": "8bdbbe7b9b41d8fc4c3c1a958a1589a4aad2c3d1e959a14c201319148855b1dd",
+    "MECHANISM_REGISTRY.json": "b2b8a06bff01ec9eb967f591ea7bdb646833835d5105c4319f6c741dba936ab7",
+    "README.md": "012ef9f686478a0fefe72c9fef1f1827016cf936455cac5446b0c031c3f2e292",
+    "docs/ARCHITECTURE.md": "b701ca7cf2ccc220820a6e57ca366794910e7cb9d335d41613f44e62de580252",
+    "docs/CONTRIBUTING_MECHANISMS.md": "9aecd7f2f519d3feb3483fb43ae937c3f756cba2eceba7c0d480b95066b1e82c",
+    "docs/D008_ARCHITECTURE_DECISIONS.md": "648c562e38cee44db92a88b8b9e6a4a46665a53b2507bc23327231b8dc7ef103",
+    "docs/D008_RESULTS.md": "1e380f06e177463a837d00de05ec442c9b3657269b547a8db17ba7643662e78d",
+    "docs/INSTALL.md": "d251e8ddb269842a567733f4c777c02d553aacd76795b2dd6ddfd98be785f794",
+    "mechanisms/CRT-011/README.md": "ea029880fa55785860e2247d247eeac3d3af68edecd41424717707949f353b09",
+    "mechanisms/CRT-011/reference.py": "dbf1b2ca94a16ac5ce19e70a3a28b0b8c03b00627713e2a435136bb9f24dd465",
+    "mechanisms/CRT-011/test_reference.py": "48717c842524cd7bf4f46c4fc6f5609f0e622c5ed77a78b14a94cf3eaecd8997",
+    "mechanisms/README.md": "2009781156d9009192794409ccb2743a4de8f2e0c6cf598cf36a7de04e74c1ca",
+    "mechanisms/TMP-009/README.md": "a12042512031486d6e3e33f2204d01d66ef0a3f7848e2f4141a852b94aec4c04",
+    "mechanisms/TMP-009/reference.py": "03a04191e424178e4b78bc3ef3d9ed308a93b9b287359d1efbadb141ae8330d3",
+    "mechanisms/TMP-009/test_reference.py": "1a9c3c99c73fa15a78e46344310038b899ff9b0759788fc82e27d9d5e376aa25",
+    "mechanisms/TMP-018/README.md": "b0d47fcf20bcf7c106a0789e2ad3aa988a5bf21fdaa9a282b4a6fe5c655a8268",
+    "mechanisms/TMP-018/reference.py": "1d627eeca681ca82e674678155465d20ed5095df4f7a7e160412cd54352e6f42",
+    "mechanisms/TMP-018/test_reference.py": "f32d918e58981f446aae4b31cee87bcdb0aee02403af6210dc9bc2a702f87db7",
+    "mechanisms/VAL-008/README.md": "72e69c56d6776d4027454536846acfa02abf1bd03d15a531680b13335a41fcc4",
+    "mechanisms/VAL-008/reference.py": "0031cac289df504d2d9f0317eef50ae1f7722423e33a3594538930ffc39f4a7e",
+    "mechanisms/VAL-008/test_reference.py": "30968ca4c541c8ae07ca98b3df4e2843fea8b5553f79199ab28e53f28ce0a389",
+    "research/PRESERVATION_STATUS.md": "9e320ee07cd0f7ef07a266b53a5414e62f99533796fb653f18c356229d57bc8c",
+    "research/PROVISIONAL_PATTERNS.md": "c273937fec68b2ccce8e1a6af5f5883c82d9a77813854379140803e8c149f0b5",
+    "specifications/CRITERIA.md": "56032437385284b5b8eb727420347235e59b8a6d057d79aed6099b09e56d976f",
+    "specifications/TEMPORAL.md": "a72546ae415d77c8d0fcd5ff0b27b0ac26fa1ee863c5e4a8f76ebe7756cc9860",
+    "specifications/VALIDATION.md": "5eaf476d2a3869cf4148b2dc034566eefd5d9723907940cda83d418fe12fb8b1",
+    "tests/test_extraction_008.py": "84bba3e65d5030ad210e9d7ecedea537de2177f0ce40ec8795bbe7ed7e170290"
+  },
+  "limits": [
+    "Synthetic tests do not establish historical parity or empirical validity.",
+    "Archive review selected high-yield surfaces; historical diff and content semantics remain incomplete.",
+    "Standalone pilots do not implement all behavior of their broader target specifications."
+  ]
+}

@@ -211,7 +211,8 @@
       ],
       "requires_mechanisms": [],
       "can_start_independently": true,
-      "acceptance": "Periodicity and interval partition properties hold on synthetic inputs."
+      "acceptance": "Periodicity and interval partition properties hold on synthetic inputs.",
+      "directive_008_status": "experimental reference available; original policy equivalence unverified"
     },
     {
       "id": "P2-02",
@@ -302,7 +303,8 @@
         "TMP-018"
       ],
       "can_start_independently": false,
-      "acceptance": "Every considered peak has accepted or rejected status and reason."
+      "acceptance": "Every considered peak has accepted or rejected status and reason.",
+      "directive_008_status": "experimental candidate diagnostic available; counterfactual replay deferred"
     }
   ],
   "priority_counts": {

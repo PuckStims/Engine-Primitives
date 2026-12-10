@@ -3,11 +3,12 @@
   "mechanism_count": 130,
   "classification_counts": {
     "implemented prerequisite only": 13,
-    "specification only": 92,
+    "specification only": 89,
     "complete implementation": 3,
     "genuine partial implementation": 11,
-    "related independent implementation": 7,
-    "conceptual proposal": 4
+    "related independent implementation": 6,
+    "experimental implementation": 5,
+    "conceptual proposal": 3
   },
   "method": "AST symbol locations and exact test names; tests for prerequisites do not prove target behavior",
   "records": [
@@ -450,13 +451,39 @@
     },
     {
       "id": "TMP-009",
-      "classification": "specification only",
-      "neutral_symbols": [],
-      "tests": [],
-      "test_scope": "no executable assertion",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true,
-      "domain_implementation_status": "excluded; neutral pattern only"
+      "classification": "experimental implementation",
+      "neutral_symbols": [
+        {
+          "symbol": "Phase",
+          "location": "mechanisms/TMP-009/reference.py:20"
+        },
+        {
+          "symbol": "Segment",
+          "location": "mechanisms/TMP-009/reference.py:34"
+        },
+        {
+          "symbol": "CyclicSchedule",
+          "location": "mechanisms/TMP-009/reference.py:43"
+        },
+        {
+          "symbol": "CyclicSchedule.phase_at",
+          "location": "mechanisms/TMP-009/reference.py:61"
+        },
+        {
+          "symbol": "CyclicSchedule.segments",
+          "location": "mechanisms/TMP-009/reference.py:74"
+        }
+      ],
+      "tests": [
+        "mechanisms/TMP-009/test_reference.py::CyclicScheduleTests",
+        "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots"
+      ],
+      "test_scope": "standalone experimental subset",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "historical_parity_established": false,
+      "extraction_tested": true,
+      "directive_008_scope": "Exact rational cyclic phase lookup and half-open interval partition; calendar conversion, historical period rules and hierarchy absent."
     },
     {
       "id": "REL-011",
@@ -1066,19 +1093,31 @@
     },
     {
       "id": "TMP-018",
-      "classification": "related independent implementation",
+      "classification": "experimental implementation",
       "neutral_symbols": [
         {
-          "symbol": "engine_primitives.temporal.series.detect_episodes",
-          "location": "packages/temporal/src/engine_primitives/temporal/series.py:74"
+          "symbol": "PeakDecision",
+          "location": "mechanisms/TMP-018/reference.py:15"
+        },
+        {
+          "symbol": "PeakAnalysis",
+          "location": "mechanisms/TMP-018/reference.py:28"
+        },
+        {
+          "symbol": "analyze_peaks",
+          "location": "mechanisms/TMP-018/reference.py:67"
         }
       ],
       "tests": [
-        "tests/test_engines.py::TemporalTests.test_episode_gap_and_contiguity"
+        "mechanisms/TMP-018/test_reference.py::PeakReferenceTests",
+        "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots"
       ],
-      "test_scope": "related or prerequisite behavior only",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true
+      "test_scope": "standalone experimental subset",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "historical_parity_established": false,
+      "extraction_tested": true,
+      "directive_008_scope": "Positive-residual local maxima, explicit prominence and separation policy, with a complete trace of considered maxima; full windows/zero crossings absent."
     },
     {
       "id": "STA-004",
@@ -1494,12 +1533,43 @@
     },
     {
       "id": "CRT-011",
-      "classification": "specification only",
-      "neutral_symbols": [],
-      "tests": [],
-      "test_scope": "no executable assertion",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true
+      "classification": "experimental implementation",
+      "neutral_symbols": [
+        {
+          "symbol": "Candidate",
+          "location": "mechanisms/CRT-011/reference.py:54"
+        },
+        {
+          "symbol": "DiversityPolicy",
+          "location": "mechanisms/CRT-011/reference.py:66"
+        },
+        {
+          "symbol": "CapConstraint",
+          "location": "mechanisms/CRT-011/reference.py:99"
+        },
+        {
+          "symbol": "SelectionDecision",
+          "location": "mechanisms/CRT-011/reference.py:107"
+        },
+        {
+          "symbol": "SelectionResult",
+          "location": "mechanisms/CRT-011/reference.py:119"
+        },
+        {
+          "symbol": "select_diverse",
+          "location": "mechanisms/CRT-011/reference.py:129"
+        }
+      ],
+      "tests": [
+        "mechanisms/CRT-011/test_reference.py::DiversitySelectionTests",
+        "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots"
+      ],
+      "test_scope": "standalone experimental subset",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "historical_parity_established": false,
+      "extraction_tested": true,
+      "directive_008_scope": "Deterministic two-pass ranked selection under caller-supplied per-label caps, with trace and explicit relaxation; no ontology or score normalization."
     },
     {
       "id": "CMP-019",
@@ -1512,12 +1582,43 @@
     },
     {
       "id": "VAL-008",
-      "classification": "specification only",
-      "neutral_symbols": [],
-      "tests": [],
-      "test_scope": "no executable assertion",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true
+      "classification": "experimental implementation",
+      "neutral_symbols": [
+        {
+          "symbol": "VocabularyPolicy",
+          "location": "mechanisms/VAL-008/reference.py:15"
+        },
+        {
+          "symbol": "Violation",
+          "location": "mechanisms/VAL-008/reference.py:34"
+        },
+        {
+          "symbol": "ScanResult",
+          "location": "mechanisms/VAL-008/reference.py:41"
+        },
+        {
+          "symbol": "VocabularyViolation",
+          "location": "mechanisms/VAL-008/reference.py:49"
+        },
+        {
+          "symbol": "inspect_record",
+          "location": "mechanisms/VAL-008/reference.py:55"
+        },
+        {
+          "symbol": "enforce_record",
+          "location": "mechanisms/VAL-008/reference.py:103"
+        }
+      ],
+      "tests": [
+        "mechanisms/VAL-008/test_reference.py::VocabularyReferenceTests",
+        "tests/test_extraction_008.py::ExtractionTests.test_standalone_pilots"
+      ],
+      "test_scope": "standalone experimental subset",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "historical_parity_established": false,
+      "extraction_tested": true,
+      "directive_008_scope": "Recursive inspection of JSON-like records against caller-supplied vocabulary with path-only diagnostics; schema and score checks absent."
     },
     {
       "id": "CMP-020",
@@ -1577,12 +1678,31 @@
     },
     {
       "id": "TMP-024",
-      "classification": "conceptual proposal",
-      "neutral_symbols": [],
-      "tests": [],
-      "test_scope": "no executable assertion",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true
+      "classification": "experimental implementation",
+      "neutral_symbols": [
+        {
+          "symbol": "PeakDecision",
+          "location": "mechanisms/TMP-018/reference.py:15"
+        },
+        {
+          "symbol": "PeakAnalysis",
+          "location": "mechanisms/TMP-018/reference.py:28"
+        },
+        {
+          "symbol": "analyze_peaks",
+          "location": "mechanisms/TMP-018/reference.py:67"
+        }
+      ],
+      "tests": [
+        "mechanisms/TMP-018/test_reference.py::PeakReferenceTests.test_prominence_and_separation_trace",
+        "mechanisms/TMP-018/test_reference.py::PeakReferenceTests.test_threshold_plateau_and_deterministic_tie"
+      ],
+      "test_scope": "standalone experimental subset",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "historical_parity_established": false,
+      "extraction_tested": true,
+      "directive_008_scope": "Considered peak records retain acceptance/rejection, prominence and explicit reason; counterfactual replay absent."
     }
   ],
   "distinctions": {

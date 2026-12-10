@@ -77,26 +77,27 @@
     ]
   },
   "schema_version": "2.0",
-  "audit": "Directive 007 foundational verification",
+  "audit": "Directive 008 mechanism preservation and pilot verification",
   "mechanism_count": 130,
   "mechanism_maturity": {
-    "Specified": 91,
+    "Specified": 87,
     "Implemented": 3,
     "Partially implemented": 11,
-    "Experimental": 21,
-    "Conceptual": 4
+    "Experimental": 26,
+    "Conceptual": 3
   },
   "repository_fidelity": {
     "implemented prerequisite only": 13,
-    "specification only": 92,
+    "specification only": 89,
     "complete implementation": 3,
     "genuine partial implementation": 11,
-    "related independent implementation": 7,
-    "conceptual proposal": 4
+    "related independent implementation": 6,
+    "experimental implementation": 5,
+    "conceptual proposal": 3
   },
   "tests": {
-    "run": 36,
-    "ordinary_passed": 36,
+    "run": 37,
+    "ordinary_passed": 37,
     "expected_failures_exposing_known_defects": 0,
     "unexpected_failures": 0
   },
@@ -123,5 +124,6 @@
     "REL-006 is a prerequisite-only mapping; pairwise relative-motion features remain unspecified in executable code.",
     "Graph evidence coherence and population-normalized rule scores remain deferred."
   ],
-  "directive_007_verification": "FOUNDATION_VERIFICATION.json"
+  "directive_007_verification": "FOUNDATION_VERIFICATION.json",
+  "directive_008_verification": "PILOT_VERIFICATION.json"
 }

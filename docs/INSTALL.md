@@ -22,3 +22,5 @@ Then install into an isolated target:
 Set PYTHONPATH to build/install or activate an isolated environment, then run python -m engine_primitives.demos all --state-file build/demo-state.json.
 
 The source test runner adds package source paths explicitly and does not need installation. Build output belongs in build/ and is ignored by Git.
+
+Standalone resources under `mechanisms/` do not require these wheels. Copy an individual mechanism directory and run its local `test_reference.py` with Python's standard library; its README states any additional requirements. The repository extraction test checks selected pilots under isolated Python with site packages disabled.

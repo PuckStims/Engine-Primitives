@@ -107,20 +107,20 @@ Related executable code is recorded separately from implementation of the target
 - Repository fidelity: specification only
 - Unresolved fields: configurable_parameters, semantic_invariants, edge_cases_and_failures, complexity
 
-## VAL-008 — Recursive inspection of nested output records against a prohibited vocabulary, coupled to schema and score checks
+## VAL-008 — Recursive structured vocabulary inspection
 
 - Purpose: Recursive inspection of nested output records against a prohibited vocabulary, coupled to schema and score checks.
-- Inputs: Nested output records, vocabulary policy, schema.
-- Outputs: Violation paths and pass/fail decision.
-- Operation: Recursively inspect structured records.
-- Parameters: Vocabulary and schema policy.
-- Invariants: Score components and normalization basis remain inspectable.
-- Edge cases and failure: Nested lists and missing fields remain visible.
-- Complexity: Not established.
-- Validation: Define tie, missing-feature, weight, and normalization tests.
-- Maturity: Specified
-- Repository fidelity: specification only
-- Unresolved fields: complexity
+- Inputs: JSON-like nested record and caller-supplied nonempty vocabulary policy; optional key and case-sensitivity flags.
+- Outputs: Deterministic path-only violation records and allowed state; explicit VocabularyViolation when enforced.
+- Operation: Recursively visit values in sorted-key order and match each string against vocabulary terms by substring. No fixed vocabulary is carried in the reference.
+- Parameters: Terms, scan-keys flag, case sensitivity. Schema and score validation are not part of this standalone subset.
+- Invariants: Input is not mutated; missing and zero remain distinct; diagnostics do not include matched text excerpts.
+- Edge cases and failure: Nonfinite values, unsupported objects, nonstring keys and cycles raise ValueError. Substring false positives remain a policy risk.
+- Complexity: O(NT) over N visited content units and T terms, excluding substring-search cost; O(D+V) auxiliary space for depth D and V violations.
+- Validation: `mechanisms/VAL-008/test_reference.py` and `tests/test_extraction_008.py` cover synthetic nested records and isolated extraction.
+- Maturity: Experimental
+- Repository fidelity: new independent partial reference; schema and score checks from the broader target remain absent
+- Unresolved fields: schema/score checks, false-positive policy, recursion-depth limit
 
 ## VAL-009 — Extract selected window fields from generated HTML into a structured review ledger with blank human-coded outcome fields
 

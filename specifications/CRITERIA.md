@@ -154,15 +154,15 @@ Related executable code is recorded separately from implementation of the target
 
 ## CRT-011 — Two-pass ranked selection under per-entity, per-family, and per-type diversity caps
 
-- Purpose: Two-pass ranked selection under per-entity, per-family, and per-type diversity caps; second pass fills remaining slots.
-- Inputs: Ranked candidates with entity, family, and type labels.
-- Outputs: Ordered diverse subset and rejection trace.
-- Operation: Two-pass capped selection; second pass relaxes named caps.
-- Parameters: Limit and per-label caps.
-- Invariants: Score components and normalization basis remain inspectable.
-- Edge cases and failure: Tie order, exhausted pool, and cap relaxation.
-- Complexity: Not established.
-- Validation: Define tie, missing-feature, weight, and normalization tests.
-- Maturity: Specified
-- Repository fidelity: specification only
-- Unresolved fields: complexity
+- Purpose: Select a diverse subset from scored candidates under caller-defined label caps.
+- Inputs: Unique candidate IDs, finite scores, optional labels in caller-named dimensions, positive limit, nonnegative per-label caps, and relaxed dimensions.
+- Outputs: Ordered selected subset, per-pass decision trace, final label counts, and exhausted state.
+- Operation: Sort by descending score then stable ID; greedily apply all caps in pass one; reconsider unselected candidates in rank order in pass two while waiving only designated dimension caps.
+- Parameters: Selection limit, explicit cap table, and relaxed dimensions. Unknown labels are uncapped in this reference.
+- Invariants: Nonrelaxed caps persist across passes; selected IDs are unique; scores are not normalized or treated as calibrated probabilities.
+- Edge cases and failure: Empty and exhausted pools return explicit state; malformed IDs, scores, labels, caps, and duplicate IDs raise ValueError. Missing labels are uncapped.
+- Complexity: O(N log N + NL log L) time and O(NL + N) space for N candidates and at most L labels per candidate; these are analytical bounds, not benchmarks.
+- Validation: `mechanisms/CRT-011/test_reference.py` covers strict, relaxed and persistent caps, tie order, invalid input, missing labels and trace behavior; `tests/test_extraction_008.py` checks isolated copying.
+- Maturity: Experimental
+- Repository fidelity: New independent neutral reference; historical parity is unverified.
+- Unresolved fields: Original unknown-label and relaxation policies; alternative selection strategies.

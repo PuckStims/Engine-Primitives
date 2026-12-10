@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "mechanism_count": 130,
   "classification_counts": {
-    "implemented prerequisite only": 15,
-    "specification only": 95,
-    "complete implementation": 2,
-    "related independent implementation": 8,
-    "genuine partial implementation": 6,
+    "implemented prerequisite only": 13,
+    "specification only": 92,
+    "complete implementation": 3,
+    "genuine partial implementation": 11,
+    "related independent implementation": 7,
     "conceptual proposal": 4
   },
   "method": "AST symbol locations and exact test names; tests for prerequisites do not prove target behavior",
@@ -112,30 +112,55 @@
     },
     {
       "id": "REL-003",
-      "classification": "specification only",
-      "neutral_symbols": [],
-      "tests": [],
-      "test_scope": "no executable assertion",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true,
-      "domain_implementation_status": "excluded; neutral pattern only"
-    },
-    {
-      "id": "REL-004",
-      "classification": "related independent implementation",
+      "classification": "genuine partial implementation",
       "neutral_symbols": [
         {
-          "symbol": "engine_primitives.relations.graph.connected_components",
-          "location": "packages/relations/src/engine_primitives/relations/graph.py:17"
+          "symbol": "engine_primitives.rules.table.RuleTable",
+          "location": "packages/rules/src/engine_primitives/rules/table.py:152"
+        },
+        {
+          "symbol": "engine_primitives.rules.table.RuleTable.evaluate",
+          "location": "packages/rules/src/engine_primitives/rules/table.py:204"
         }
       ],
       "tests": [
-        "tests/test_engines.py::RelationTests.test_wrap_boundary_and_components"
+        "tests/test_foundations_007.py::RuleTests.test_conflict_priority_tie_and_bounds",
+        "tests/test_foundations_007.py::RuleTests.test_context_activation_unknown_and_trace"
       ],
-      "test_scope": "related or prerequisite behavior only",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true,
-      "adversarial_reason": "Undirected connected components do not traverse a directed functional graph or detect its cycles."
+      "test_scope": "implemented subset only",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Versioned declarative weighted rule evaluation with raw/bounded scores and per-rule contribution trace; population normalization absent."
+    },
+    {
+      "id": "REL-004",
+      "classification": "genuine partial implementation",
+      "neutral_symbols": [
+        {
+          "symbol": "engine_primitives.relations.directed.DirectedGraph",
+          "location": "packages/relations/src/engine_primitives/relations/directed.py:48"
+        },
+        {
+          "symbol": "engine_primitives.relations.directed.DirectedGraph.reachable",
+          "location": "packages/relations/src/engine_primitives/relations/directed.py:101"
+        },
+        {
+          "symbol": "engine_primitives.relations.directed.DirectedGraph.cycles",
+          "location": "packages/relations/src/engine_primitives/relations/directed.py:113"
+        },
+        {
+          "symbol": "engine_primitives.relations.directed.DirectedGraph.dependency_order",
+          "location": "packages/relations/src/engine_primitives/relations/directed.py:128"
+        }
+      ],
+      "tests": [
+        "tests/test_foundations_007.py::DirectedGraphTests.test_direction_topology_serialization_and_undirected_separation",
+        "tests/test_foundations_007.py::DirectedGraphTests.test_cycles_disconnected_conflicts_and_missing_nodes"
+      ],
+      "test_scope": "implemented subset only",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Directed typed traversal, reachability, cycles and dependency ordering; functional assignment adapter and dedicated chain/root outputs absent."
     },
     {
       "id": "REL-005",
@@ -153,6 +178,10 @@
         {
           "symbol": "engine_primitives.relations.graph.relation_matches",
           "location": "packages/relations/src/engine_primitives/relations/graph.py:11"
+        },
+        {
+          "symbol": "engine_primitives.relations.directed.DirectedGraph",
+          "location": "packages/relations/src/engine_primitives/relations/directed.py:48"
         }
       ],
       "tests": [
@@ -160,7 +189,8 @@
       ],
       "test_scope": "related or prerequisite behavior only",
       "target_behavior_exercised": false,
-      "no_runtime_implementation": true
+      "no_runtime_implementation": true,
+      "directive_007_scope": "Typed directed graph is an output representation prerequisite only; tolerance normalization and relative motion are unimplemented."
     },
     {
       "id": "REL-007",
@@ -174,13 +204,29 @@
     },
     {
       "id": "REL-008",
-      "classification": "specification only",
-      "neutral_symbols": [],
-      "tests": [],
-      "test_scope": "no executable assertion",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true,
-      "domain_implementation_status": "excluded; neutral pattern only"
+      "classification": "genuine partial implementation",
+      "neutral_symbols": [
+        {
+          "symbol": "engine_primitives.rules.table.Predicate",
+          "location": "packages/rules/src/engine_primitives/rules/table.py:22"
+        },
+        {
+          "symbol": "engine_primitives.rules.table.Rule",
+          "location": "packages/rules/src/engine_primitives/rules/table.py:81"
+        },
+        {
+          "symbol": "engine_primitives.rules.table.RuleTable.evaluate",
+          "location": "packages/rules/src/engine_primitives/rules/table.py:204"
+        }
+      ],
+      "tests": [
+        "tests/test_foundations_007.py::RuleTests.test_context_activation_unknown_and_trace",
+        "tests/test_foundations_007.py::RuleTests.test_eligibility_and_applicability_are_distinct"
+      ],
+      "test_scope": "implemented subset only",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Separate eligibility, contextual guards, applicability and conditions with unknown policies, priority and trace; ontology-specific predicates remain caller-owned."
     },
     {
       "id": "CRT-001",
@@ -242,19 +288,28 @@
     },
     {
       "id": "FND-005",
-      "classification": "genuine partial implementation",
+      "classification": "complete implementation",
       "neutral_symbols": [
         {
           "symbol": "engine_primitives.core.contracts.MethodologyProfile",
           "location": "packages/core/src/engine_primitives/core/contracts.py:32"
+        },
+        {
+          "symbol": "engine_primitives.core.codec.freeze_json",
+          "location": "packages/core/src/engine_primitives/core/codec.py:14"
+        },
+        {
+          "symbol": "engine_primitives.core.codec.content_fingerprint",
+          "location": "packages/core/src/engine_primitives/core/codec.py:69"
         }
       ],
       "tests": [
-        "tests/test_engines.py::GovernanceTests.test_allowed_with_conflict_recorded"
+        "tests/test_foundations_007.py::P0RegressionTests.test_nested_profile_snapshot_fingerprint_and_schema"
       ],
-      "test_scope": "implemented subset only",
+      "test_scope": "complete neutral profile contract",
       "target_behavior_exercised": true,
-      "no_runtime_implementation": false
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Recursively snapshotted, versioned methodology profile with stable content fingerprint."
     },
     {
       "id": "TMP-001",
@@ -312,12 +367,29 @@
     },
     {
       "id": "TMP-006",
-      "classification": "specification only",
-      "neutral_symbols": [],
-      "tests": [],
-      "test_scope": "no executable assertion",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true
+      "classification": "genuine partial implementation",
+      "neutral_symbols": [
+        {
+          "symbol": "engine_primitives.core.records.TimeInterval",
+          "location": "packages/core/src/engine_primitives/core/records.py:57"
+        },
+        {
+          "symbol": "engine_primitives.core.records.CanonicalEvent",
+          "location": "packages/core/src/engine_primitives/core/records.py:97"
+        },
+        {
+          "symbol": "engine_primitives.core.records.reconcile_events",
+          "location": "packages/core/src/engine_primitives/core/records.py:156"
+        }
+      ],
+      "tests": [
+        "tests/test_foundations_007.py::CanonicalRecordTests.test_value_distinctions_and_timezone",
+        "tests/test_foundations_007.py::CanonicalRecordTests.test_event_identity_conflict_supersession_and_round_trip"
+      ],
+      "test_scope": "implemented subset only",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Typed canonical event, UTC closed interval, content fingerprint and replay reconciliation; scanner adapter absent."
     },
     {
       "id": "REL-010",
@@ -427,23 +499,28 @@
     },
     {
       "id": "EVD-003",
-      "classification": "implemented prerequisite only",
+      "classification": "genuine partial implementation",
       "neutral_symbols": [
         {
-          "symbol": "engine_primitives.evidence.synthesis.Observation",
-          "location": "packages/evidence/src/engine_primitives/evidence/synthesis.py:6"
+          "symbol": "engine_primitives.evidence.records.EvidenceRecord",
+          "location": "packages/evidence/src/engine_primitives/evidence/records.py:23"
         },
         {
-          "symbol": "engine_primitives.evidence.synthesis.ClaimEvidence",
-          "location": "packages/evidence/src/engine_primitives/evidence/synthesis.py:26"
+          "symbol": "engine_primitives.evidence.records.reconcile_evidence",
+          "location": "packages/evidence/src/engine_primitives/evidence/records.py:104"
+        },
+        {
+          "symbol": "engine_primitives.evidence.records.to_observation",
+          "location": "packages/evidence/src/engine_primitives/evidence/records.py:120"
         }
       ],
       "tests": [
-        "tests/test_engines.py::EvidenceTests.test_duplicate_and_contradiction_separate"
+        "tests/test_foundations_007.py::CanonicalRecordTests.test_evidence_contract_and_explicit_independence"
       ],
-      "test_scope": "related or prerequisite behavior only",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true
+      "test_scope": "implemented subset only",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Typed evidence record with distinct measures and explicit source identity; heterogeneous adapters and generated IDs absent."
     },
     {
       "id": "TMP-013",
@@ -1009,19 +1086,29 @@
       "neutral_symbols": [
         {
           "symbol": "engine_primitives.agent.state.AgentState",
-          "location": "packages/agent/src/engine_primitives/agent/state.py:7"
+          "location": "packages/agent/src/engine_primitives/agent/state.py:14"
+        },
+        {
+          "symbol": "engine_primitives.agent.state.AgentEvent",
+          "location": "packages/agent/src/engine_primitives/agent/state.py:33"
         },
         {
           "symbol": "engine_primitives.agent.state.apply_event",
-          "location": "packages/agent/src/engine_primitives/agent/state.py:33"
+          "location": "packages/agent/src/engine_primitives/agent/state.py:48"
+        },
+        {
+          "symbol": "engine_primitives.agent.state.load_state",
+          "location": "packages/agent/src/engine_primitives/agent/state.py:75"
         }
       ],
       "tests": [
-        "tests/test_engines.py::AgentTests.test_hysteresis_idempotence_and_persistence"
+        "tests/test_adversarial_assumptions.py::KnownDefectContracts.test_conflicting_repeated_event_id_fails",
+        "tests/test_foundations_007.py::P0RegressionTests.test_conflicting_event_replay_after_save_load"
       ],
       "test_scope": "implemented subset only",
       "target_behavior_exercised": true,
-      "no_runtime_implementation": false
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Two-mode hysteresis with event content fingerprints, identical replay idempotence and conflict rejection; multi-mode episodes absent."
     },
     {
       "id": "REL-014",
@@ -1061,19 +1148,24 @@
     },
     {
       "id": "EVD-009",
-      "classification": "implemented prerequisite only",
+      "classification": "genuine partial implementation",
       "neutral_symbols": [
         {
-          "symbol": "engine_primitives.evidence.synthesis.synthesize",
-          "location": "packages/evidence/src/engine_primitives/evidence/synthesis.py:42"
+          "symbol": "engine_primitives.evidence.graph_links.shared_origin_components",
+          "location": "packages/evidence/src/engine_primitives/evidence/graph_links.py:7"
+        },
+        {
+          "symbol": "engine_primitives.relations.directed.DirectedGraph",
+          "location": "packages/relations/src/engine_primitives/relations/directed.py:48"
         }
       ],
       "tests": [
-        "tests/test_engines.py::EvidenceTests.test_duplicate_and_contradiction_separate"
+        "tests/test_foundations_007.py::DirectedGraphTests.test_shared_origin_does_not_claim_independence"
       ],
-      "test_scope": "related or prerequisite behavior only",
-      "target_behavior_exercised": false,
-      "no_runtime_implementation": true
+      "test_scope": "implemented subset only",
+      "target_behavior_exercised": true,
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Explicit shared-origin components only; coherence, method diversity and claim deduplication absent."
     },
     {
       "id": "CRT-007",
@@ -1081,20 +1173,21 @@
       "neutral_symbols": [
         {
           "symbol": "engine_primitives.governance.claims.evaluate_claim",
-          "location": "packages/governance/src/engine_primitives/governance/claims.py:30"
+          "location": "packages/governance/src/engine_primitives/governance/claims.py:31"
         },
         {
-          "symbol": "engine_primitives.governance.claims.Eligibility",
-          "location": "packages/governance/src/engine_primitives/governance/claims.py:20"
+          "symbol": "engine_primitives.evidence.synthesis.synthesize",
+          "location": "packages/evidence/src/engine_primitives/evidence/synthesis.py:51"
         }
       ],
       "tests": [
-        "tests/test_engines.py::GovernanceTests.test_missing_and_independence",
-        "tests/test_engines.py::GovernanceTests.test_opposition_and_wrong_claim"
+        "tests/test_adversarial_assumptions.py::KnownDefectContracts.test_zero_strength_support_is_ineligible",
+        "tests/test_foundations_007.py::P0RegressionTests.test_zero_relevance_mixed_opposition_and_missing"
       ],
       "test_scope": "implemented subset only",
       "target_behavior_exercised": true,
-      "no_runtime_implementation": false
+      "no_runtime_implementation": false,
+      "directive_007_scope": "Positive-strength claim gate with explicit rejection reasons; persistent attempt ledger absent."
     },
     {
       "id": "STA-005",

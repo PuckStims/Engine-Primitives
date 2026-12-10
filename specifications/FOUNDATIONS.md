@@ -65,17 +65,17 @@ Related executable code is recorded separately from implementation of the target
 ## FND-005 — Versioned calculation policy profile
 
 - Purpose: Versioned calculation policy profile
-- Inputs: Methodology name, version, and mapping.
-- Outputs: MethodologyProfile with string and Mapping-type checks.
-- Operation: Validate nonempty strings and mapping type; do not traverse parameters.
-- Parameters: Name, version, mapping.
-- Invariants: Unresolved.
-- Edge cases and failure: Parameter contents remain mutable and unvalidated.
-- Complexity: O(1) for current checks.
-- Validation: Current synthetic package tests; no whole-system or empirical equivalence claim.
-- Maturity: Partially implemented
-- Repository fidelity: genuine partial implementation
-- Unresolved fields: semantic_invariants
+- Inputs: Nonempty methodology name and version, finite JSON-like parameter mapping.
+- Outputs: Recursively immutable MethodologyProfile, canonical dictionary, stable SHA-256 configuration fingerprint.
+- Operation: Recursively snapshot and validate parameters; hash sorted canonical UTF-8 JSON of name, version, and values.
+- Parameters: Name, methodology version, nested parameters. Package release version is separate.
+- Invariants: Caller mutations cannot change the profile or fingerprint; key order cannot change the fingerprint.
+- Edge cases and failure: Unsupported objects, empty keys, and nonfinite values raise ValidationError. Version strings are caller governed.
+- Complexity: O(N log K) construction and fingerprinting for N nested values and K mapping keys; no caching.
+- Validation: tests/test_foundations_007.py::P0RegressionTests.test_nested_profile_snapshot_fingerprint_and_schema.
+- Maturity: Implemented
+- Repository fidelity: complete implementation of this neutral profile contract
+- Unresolved fields: none
 
 ## FND-006 — Parallel numerical payload implementation
 

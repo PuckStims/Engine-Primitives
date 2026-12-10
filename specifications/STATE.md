@@ -51,13 +51,13 @@ Related executable code is recorded separately from implementation of the target
 
 - Purpose: Finite-state lifecycle with memory
 - Inputs: AgentState, unique AgentEvent, hysteresis thresholds.
-- Outputs: Updated two-mode state, IDs, provenance; no episode count.
+- Outputs: Updated two-mode state, IDs, provenance and event content fingerprints; no episode count.
 - Operation: Clamp additive delta, apply REST/ACTIVE hysteresis.
 - Parameters: Entry/exit thresholds and event delta.
 - Invariants: Wrap-equivalent inputs have equivalent results.
-- Edge cases and failure: Conflicting repeated event ID is ignored.
+- Edge cases and failure: Identical replay returns the state unchanged; conflicting content under a known ID raises EventConflictError. Legacy persisted states with prior events but no fingerprints raise StateMigrationError.
 - Complexity: O(E) for E prior event IDs.
-- Validation: Current synthetic package tests; no whole-system or empirical equivalence claim.
+- Validation: tests/test_adversarial_assumptions.py::KnownDefectContracts.test_conflicting_repeated_event_id_fails and tests/test_foundations_007.py::P0RegressionTests.test_conflicting_event_replay_after_save_load.
 - Maturity: Partially implemented
 - Repository fidelity: genuine partial implementation
 - Unresolved fields: none

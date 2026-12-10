@@ -11,7 +11,9 @@
       ],
       "requires_mechanisms": [],
       "can_start_independently": true,
-      "acceptance": "A zero-intensity two-group case is rejected; remove expected-failure marker."
+      "acceptance": "A zero-intensity two-group case is rejected; remove expected-failure marker.",
+      "directive_007_status": "complete",
+      "directive_007_note": "Positive support intensity gate and zero-value filtering are tested."
     },
     {
       "id": "P0-02",
@@ -23,7 +25,9 @@
       ],
       "requires_mechanisms": [],
       "can_start_independently": true,
-      "acceptance": "Mutating the caller mapping cannot change a constructed profile."
+      "acceptance": "Mutating the caller mapping cannot change a constructed profile.",
+      "directive_007_status": "complete",
+      "directive_007_note": "Deep immutable snapshot and deterministic configuration fingerprint are tested."
     },
     {
       "id": "P0-03",
@@ -35,7 +39,9 @@
       ],
       "requires_mechanisms": [],
       "can_start_independently": true,
-      "acceptance": "A conflicting payload raises a typed error or records an explicit conflict; preserve identical replay idempotence."
+      "acceptance": "A conflicting payload raises a typed error or records an explicit conflict; preserve identical replay idempotence.",
+      "directive_007_status": "complete",
+      "directive_007_note": "Conflict error, replay idempotence, persistence and legacy-state failure are tested."
     },
     {
       "id": "P1-01",
@@ -48,7 +54,9 @@
       ],
       "requires_mechanisms": [],
       "can_start_independently": true,
-      "acceptance": "Schema, missingness, and identity property tests pass."
+      "acceptance": "Schema, missingness, and identity property tests pass.",
+      "directive_007_status": "partial",
+      "directive_007_note": "Typed event/evidence records are executable; heterogeneous adapters and generated identity policy remain."
     },
     {
       "id": "P1-02",
@@ -62,7 +70,9 @@
       ],
       "requires_mechanisms": [],
       "can_start_independently": true,
-      "acceptance": "Direction, edge type, cycle, and duplicate policies are explicit."
+      "acceptance": "Direction, edge type, cycle, and duplicate policies are explicit.",
+      "directive_007_status": "partial",
+      "directive_007_note": "Typed directed graph is executable; pairwise feature extraction and coherence/deduplication remain."
     },
     {
       "id": "P1-03",
@@ -75,7 +85,9 @@
       ],
       "requires_mechanisms": [],
       "can_start_independently": true,
-      "acceptance": "Unknown context and conflicting rules fail or resolve by declared policy."
+      "acceptance": "Unknown context and conflicting rules fail or resolve by declared policy.",
+      "directive_007_status": "partial",
+      "directive_007_note": "Versioned rule table and context guards are executable; score normalization and contribution trace remain."
     },
     {
       "id": "P1-04",
@@ -185,7 +197,9 @@
       ],
       "requires_mechanisms": [],
       "can_start_independently": true,
-      "acceptance": "Each promoted mechanism has a concrete schema and failure policy."
+      "acceptance": "Each promoted mechanism has a concrete schema and failure policy.",
+      "directive_007_status": "partial",
+      "directive_007_note": "Directly implemented contracts were updated; unrelated mechanism specifications were not changed."
     },
     {
       "id": "P2-01",

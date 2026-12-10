@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0",
+  "directive": "007",
+  "baseline_head": "30019111210ea9e172db7f453033a660b6715479",
+  "source_tests": {
+    "run": 36,
+    "passed": 36,
+    "expected_failures": 0
+  },
+  "installed_tests": {
+    "run": 36,
+    "passed": 36,
+    "expected_failures": 0
+  },
+  "previous_expected_failures_converted": 3,
+  "wheels": {
+    "count": 10,
+    "sha256": {
+      "engine_primitives_agent-0.1.0-py3-none-any.whl": "9730632bfaa38d69045cee8dadd59c99e578e9cb60c79b94a8a53af48b4457ff",
+      "engine_primitives_composition-0.1.0-py3-none-any.whl": "7996d0c623257d31a8b0bc3edd4cc6e2286bdb438c3c0ca8a1e0d8cfe1f02b8c",
+      "engine_primitives_core-0.1.0-py3-none-any.whl": "4db782d8836b0d912cd681432dd0a64030c99d75089f2f8cbd7a033fe1dad5e9",
+      "engine_primitives_criteria-0.1.0-py3-none-any.whl": "1e77b2f643a84aed3b2f1b40cc35a9301ad92c2d77cdde125bd14c0d4fcdd393",
+      "engine_primitives_demos-0.1.0-py3-none-any.whl": "c37fc1ca718934282f5f59e1ab9d5ca5bddd8e34fc883897629f115613cebf99",
+      "engine_primitives_evidence-0.1.0-py3-none-any.whl": "705de05e5c7cda8c38b684dc5fe236ccc138035c44b920e17e997b1bdd0bf8d5",
+      "engine_primitives_governance-0.1.0-py3-none-any.whl": "b9e3cba2c8a09c65e642f91fdeff8d0a6507c2311cbdc60e3156e2c48f557a32",
+      "engine_primitives_relations-0.1.0-py3-none-any.whl": "0f47b901daaa71fef04b2f1616d16c45d926c5dcbb7c8faf10663b9bcdef398c",
+      "engine_primitives_rules-0.1.0-py3-none-any.whl": "f8d541597634600a7771f53a85f198802bb5005ddf5cfae4fc4832ae2900fd1a",
+      "engine_primitives_temporal-0.1.0-py3-none-any.whl": "b741669be014a2909ba6d292afd982fa6032268d3eec9f06c429214a14792ccb"
+    },
+    "copyright_notice_in_each": true,
+    "source_payloads_byte_matched": 26
+  },
+  "offline_install": {
+    "succeeded": true,
+    "target": "build/d007/verified-install-v2",
+    "packages": [
+      "agent",
+      "composition",
+      "core",
+      "criteria",
+      "demos",
+      "evidence",
+      "governance",
+      "relations",
+      "rules",
+      "temporal"
+    ]
+  },
+  "synthetic_demos": {
+    "run": 7,
+    "prior_fixture_equivalence_excluding_added_agent_event_fingerprints": {
+      "agent": true,
+      "criteria": true,
+      "evidence": true,
+      "governance": true,
+      "narrative": true,
+      "relations": true,
+      "temporal": true
+    }
+  },
+  "dependencies": {
+    "undeclared_internal_imports": [],
+    "external_runtime_imports": [],
+    "external_runtime_dependencies": 0,
+    "original_repository_required": false
+  },
+  "registry": {
+    "mechanisms": 130,
+    "maturity": {
+      "Specified": 91,
+      "Implemented": 3,
+      "Partially implemented": 11,
+      "Experimental": 21,
+      "Conceptual": 4
+    },
+    "fidelity": {
+      "implemented prerequisite only": 13,
+      "specification only": 92,
+      "complete implementation": 3,
+      "genuine partial implementation": 11,
+      "related independent implementation": 7,
+      "conceptual proposal": 4
+    }
+  },
+  "affected_artifact_sha256": {
+    "ENGINEERING_BACKLOG.json": "c820ed2f0010afd82ce132bc5d46ae84f326706f99eed23534a9c496bdec4c2d",
+    "FOUNDATION_IMPLEMENTATION.md": "3ff0bcb305d7fdcabf85a502757ab56917c732c638e93aaa1837575b977ac9fb",
+    "IMPLEMENTATION_FIDELITY.json": "0a885e386f95a082078720346e1ada6a0fd651cdf30912ec128fc5ff1c168e53",
+    "MECHANISM_DEPENDENCIES.json": "e30ba982ff66f3efae9a13e0d75220aef85e47ace9292b7194712afdc614bbfc",
+    "MECHANISM_REGISTRY.json": "7396d9b166ef3ee2365404ed109af3a9d09b3bfd7373682c5aeb68f948cf2ce4",
+    "PUBLIC_CONTRACTS.md": "a6e56906f37564cccfa21ba86f9b2cc212796adb35fe53bb4781f8579a39349c",
+    "README.md": "7ec01e89cacca1804acabfac65b7bcbdda39593cc8807d8f400b05fc0f631a35",
+    "docs/API.md": "56717d77d6972da4824b55481fa724009c4148cdf1e7ea43036ed9015b9fc68d",
+    "docs/ARCHITECTURE.md": "bea1ecb466995bda96f5a3a226ee55e6bf3e276ea7743165e85ad9513d73426f",
+    "docs/INSTALL.md": "1e9cb58b4aa8026b3666a666aa7371f998cae7eb72b3f343ba777f2e5ea026b2",
+    "docs/KNOWN_LIMITATIONS.md": "bc4afc37c85174bd1ebd3f49a0940649207b4e016ad245d1a94497bcdc264a86",
+    "packages/agent/src/engine_primitives/agent/__init__.py": "698356184ba2877b208deacdf27937957d794fd4ac0b0844e14c43e6b2a09ace",
+    "packages/agent/src/engine_primitives/agent/state.py": "99caaa4404211d327cd728fd96d906b2100a1024f528a7f71b5da8f4e4da5f0f",
+    "packages/core/README.md": "0c2b291bdfbc104ed46d89fe5df001cd414c4619b02e72f61ad37342b67b1773",
+    "packages/core/src/engine_primitives/core/__init__.py": "22bdea0f01d04c6c2c9a6e2d00f1f0e38043c11c917cd59ec88a1e3e3f0995dd",
+    "packages/core/src/engine_primitives/core/codec.py": "c2a5a384d28a253eebf4c8c5cfea5870401d40b6a70373d0eeaa44be0c319043",
+    "packages/core/src/engine_primitives/core/contracts.py": "7b6fb3d1dcd07af43c8f0936cfc2d8fabef02f8803e23f6eb56418abb2a948fe",
+    "packages/core/src/engine_primitives/core/records.py": "ddcccaf8ec3eceef9fe6cd1d0f8f8ae6afda0506560f0650c0975a37c5ae34d2",
+    "packages/evidence/README.md": "68a84d0eb67fa5a214af0711f8cd84d9a93f361d9cf3e7b3f40946698c648e98",
+    "packages/evidence/pyproject.toml": "29248a4c7d9ff8413d3855107c28523d55aa513de4ac8516029a3ef38bd937dd",
+    "packages/evidence/src/engine_primitives/evidence/__init__.py": "9992c17d024b8ac7d973a9c4547e040de84d6b3c1fc497328a7489a2509af5b9",
+    "packages/evidence/src/engine_primitives/evidence/graph_links.py": "21d55dd65c6cde9f4eb6faecb27ada3a5452b5e5a2e472d77257e3a65362f5be",
+    "packages/evidence/src/engine_primitives/evidence/records.py": "10e660bef2f2f65b7c9e036894822636c31d5949f8164238adff10d2e9c0f4bf",
+    "packages/evidence/src/engine_primitives/evidence/synthesis.py": "f44c364e0d18697f060e20feabaa069513a435875d54e8f8685b98fbbf4b5880",
+    "packages/governance/src/engine_primitives/governance/claims.py": "78bae4660681b523d6e108ed7e239d453582029182b74aed457ccafa4b0353b1",
+    "packages/relations/README.md": "02e011821e9244c13241ae24d7ed3a36146dcd0bf6fc228ad8abab79d9087cd2",
+    "packages/relations/src/engine_primitives/relations/__init__.py": "6a2379f0c9a93c3b9954a3697e695778c20d8033debdea3472b67afb7970dec8",
+    "packages/relations/src/engine_primitives/relations/directed.py": "e6bc37448045cb82460d33b7ff43b4dd6c1edb262f85c45f181131e08403e8b8",
+    "packages/rules/COPYRIGHT.txt": "5649605a85322207a51fccf93353aa2e4382c78cccc78a9a626b8439e0cddd66",
+    "packages/rules/README.md": "712f2edf5504e1ca07868fd30b4a34f5fe2b4db52c42282879c016b5d97caca3",
+    "packages/rules/primitives_build_backend.py": "0dd5c15a1decaba873704a03e7b70a05100e807b88527044641d10dea9270c65",
+    "packages/rules/pyproject.toml": "b14ad4de3eda2c3f342191e413a5095b6b219cc443aeea3c32fce3581d22a6d9",
+    "packages/rules/src/engine_primitives/rules/__init__.py": "7ece5b6df98c502c545d316bc3795232074c43c3b62cabb13028349e6d42d34f",
+    "packages/rules/src/engine_primitives/rules/table.py": "da14b87f9fff04fa14749881cb3bc37869a959d613fb4e9288cc749dcaef6942",
+    "specifications/CRITERIA.md": "e0fec19af2693358d5be268e4605ee0cb893e0e566b529c96feebb8a3dc26b72",
+    "specifications/EVIDENCE.md": "c14ef9b59af56462bb8ea093d0eae191abffbe2a4c06019de5da1a36a621b3ff",
+    "specifications/FOUNDATIONS.md": "fc21d88a4f6c3281a6b9c29f289dcbe599e51a17fb9a7039d6502d846caf2fed",
+    "specifications/RELATIONS.md": "ad8d41e35305906ef4c23ccd045396d004dbfafdd13d73d343ccce9b07d364fc",
+    "specifications/STATE.md": "6655a4ed09e0c1e726871c9031c4f4f5f0d06eb94560a50e2a1f988596ac5584",
+    "specifications/TEMPORAL.md": "ed628c07a51164de0d8d43d85e2977967f97d383845053e67a6adcd4b798ad04",
+    "tests/test_adversarial_assumptions.py": "bfad2a1a7718576d261c11e0872129be7485f6348d0aaf987d9949b2bf951d57",
+    "tests/test_foundations_007.py": "9b863eb2b47467f665137370d44c32a909d014fcc628dad873015d12f73ccfb7"
+  },
+  "targeted_neutrality_scan": {
+    "scope": "changed and new text files",
+    "hits": [],
+    "limitations": "Vocabulary search is not a full semantic neutrality audit."
+  },
+  "known_limits": [
+    "Synthetic fixtures do not establish empirical performance or complete historical equivalence.",
+    "Legacy agent states with prior event IDs lack replay fingerprints and require explicit migration.",
+    "REL-006 is a prerequisite-only mapping; pairwise relative-motion features remain unspecified in executable code.",
+    "Graph evidence coherence and population-normalized rule scores remain deferred."
+  ]
+}

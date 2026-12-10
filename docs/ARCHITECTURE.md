@@ -4,7 +4,8 @@ The packages use Python 3.11+ and standard-library runtime code. Each package ha
 
 Dependency graph:
 
-    core -> relations, evidence, temporal, criteria, agent
+    core -> relations, temporal, criteria, agent, rules
+    core + relations -> evidence
     core + evidence -> governance
     core + governance -> composition
     all component packages -> demos
@@ -14,6 +15,9 @@ No component imports demos. No runtime package reads the mechanism registry, res
 Computational boundaries:
 
 - Provenance records identify source, method, version, and record without asserting that a method is empirically valid.
+- Canonical event/evidence records distinguish absent, unavailable, neutral and zero values; callers assign source independence.
+- Directed graphs preserve type and direction; shared-origin grouping uses only explicit provenance links.
+- Contextual rules are versioned data, evaluated without dynamic code execution.
 - Evidence keeps polarity, intensity, confidence, relevance, independence groups, and suppressed duplicates separate.
 - Temporal processing keeps structural and trigger channels separate, then exposes raw, smooth, baseline, residual, and contributors.
 - Criteria performs pool-relative midrank normalization; it does not produce calibrated utility.

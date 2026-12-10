@@ -1,24 +1,25 @@
 # EnginePrimitives
 
-EnginePrimitives is a local-first collection of Python libraries for typed computational records, periodic relations, evidence synthesis, temporal series, multi-criterion ranking, claim policy, procedural composition, and persistent state.
+EnginePrimitives is a local-first collection of Python libraries for typed computational records, directed and periodic relations, evidence synthesis, temporal series, multi-criterion ranking, contextual rules, claim policy, procedural composition, and persistent state.
 
-The nine packages install independently. Runtime behavior is deterministic except for composition variants, which require an explicit seed. There is no mandatory network service, language model, or application framework.
+The ten packages install independently. Runtime behavior is deterministic except for composition variants, which require an explicit seed. There is no mandatory network service, language model, or application framework.
 
 ## Components
 
-- core: validation, provenance, and methodology metadata.
-- relations: periodic distance and undirected graph components.
-- evidence: independent-group selection with separate support and opposition.
+- core: validation, provenance, immutable methodology metadata, canonical event records.
+- relations: periodic distance, undirected components, and typed directed graphs.
+- evidence: canonical evidence records and independent-group selection with separate support and opposition.
 - temporal: daily signal channels, centered smoothing, residuals, and threshold episodes.
 - criteria: pool-relative weighted ranking.
 - governance: explicit claim eligibility decisions.
+- rules: declarative weighted tables with contextual activation and traces.
 - composition: claim-gated, seeded semantic unit realization.
 - agent: two-mode hysteresis with atomic JSON state persistence.
 - demos: seven synthetic CLI demonstrations.
 
 ## Quick start
 
-Requires Python 3.11 or later. Build the nine local wheels as described in docs/INSTALL.md, then run:
+Requires Python 3.11 or later. Build the ten local wheels as described in docs/INSTALL.md, then run:
 
     python -m engine_primitives.demos all --state-file build/demo-state.json
 

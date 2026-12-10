@@ -11,6 +11,7 @@ class ClaimPolicy:
     maximum_opposition_intensity: float
     missing_behavior: str = "reject"
     def __post_init__(self):
+        if not isinstance(self.profile,MethodologyProfile):raise ValidationError("profile required")
         if isinstance(self.minimum_independent_support,bool) or not isinstance(self.minimum_independent_support,int) or self.minimum_independent_support<1:raise ValidationError("minimum groups must be positive")
         unit_interval(self.minimum_support_confidence,"minimum_support_confidence")
         if isinstance(self.maximum_opposition_intensity,bool) or not isinstance(self.maximum_opposition_intensity,(int,float)) or not isfinite(self.maximum_opposition_intensity) or self.maximum_opposition_intensity<0:raise ValidationError("maximum opposition must be nonnegative")
@@ -34,6 +35,7 @@ def evaluate_claim(evidence: ClaimEvidence|None, claim_id: str, policy: ClaimPol
         return Eligibility(claim_id,False,state,("missing_evidence",),policy.profile.name,policy.profile.version,(),())
     if evidence.claim_id!=claim_id:raise ValidationError("claim ID mismatch")
     reasons=[]
+    if evidence.support_intensity<=0:reasons.append("no_positive_support")
     if len(evidence.support_groups)<policy.minimum_independent_support:reasons.append("insufficient_independent_support")
     if evidence.support_confidence<policy.minimum_support_confidence:reasons.append("low_support_confidence")
     if evidence.opposition_intensity>policy.maximum_opposition_intensity:reasons.append("material_opposition")

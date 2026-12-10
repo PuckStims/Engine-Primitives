@@ -80,17 +80,17 @@ Related executable code is recorded separately from implementation of the target
 ## TMP-006 — Canonical event envelope and provenance adapter
 
 - Purpose: Canonical event envelope and provenance adapter
-- Inputs: Scanner event dictionary
-- Outputs: Stable event ID method family timing confidence trace
-- Operation: Schema normalization stable hashing and missing-data disclosure
-- Parameters: Unresolved.
+- Inputs: Explicit record ID, closed UTC interval, Provenance, RecordValue, optional parent/upstream/supersedes IDs.
+- Outputs: CanonicalEvent, deterministic JSON, full-record fingerprint and ID-independent content identity; reconciliation returns stable-ID-sorted records.
+- Operation: Validate typed fields, normalize timestamps to UTC, recursively snapshot payload, hash canonical serialization; collapse identical replay, reject conflicting IDs.
+- Parameters: No implicit scanner adapter; caller supplies identity and source relationships.
 - Invariants: Event identity, order, and interval boundaries remain explicit.
-- Edge cases and failure: Unresolved.
-- Complexity: Not established.
-- Validation: Define interval-closure, ordering, overlap, and continuity tests.
-- Maturity: Specified
-- Repository fidelity: specification only
-- Unresolved fields: configurable_parameters, edge_cases_and_failures, complexity
+- Edge cases and failure: Naive timestamps, reversed intervals, self-reference, unresolved or cyclic supersession and conflicting IDs raise typed validation errors. Instant intervals are valid. Scanner-specific confidence trace is not implemented.
+- Complexity: O(N log N) reconciliation sort for N records, plus content hashing over payload size.
+- Validation: tests/test_foundations_007.py::CanonicalRecordTests.
+- Maturity: Partially implemented
+- Repository fidelity: genuine partial implementation; typed envelope exists, scanner adapter does not
+- Unresolved fields: scanner adapter and method-family normalization
 
 ## TMP-007 — Temporal and thematic event correlation
 

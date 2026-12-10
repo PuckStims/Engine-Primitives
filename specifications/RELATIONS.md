@@ -35,32 +35,32 @@ Related executable code is recorded separately from implementation of the target
 ## REL-003 — Weighted rule-table classifier
 
 - Purpose: Weighted rule-table classifier
-- Inputs: Features, context, and an explicit condition table.
-- Outputs: Scores, classes, and matched-rule trace.
-- Operation: Evaluate conditions, apply weights, bound scores.
-- Parameters: Rules, weights, bounds, tie order.
-- Invariants: Score components and normalization basis remain inspectable.
-- Edge cases and failure: Missing and conflicting rules.
-- Complexity: Not established.
-- Validation: Table boundaries and weight sensitivity.
-- Maturity: Specified
-- Repository fidelity: specification only
-- Unresolved fields: complexity
+- Inputs: Finite JSON-like feature and context mappings, typed Predicate/Rule records with separate eligibility, context, applicability and conditions in a versioned RuleTable.
+- Outputs: Raw and bounded per-label scores, selected label, matched/unmatched/withheld IDs and per-rule contribution trace.
+- Operation: Evaluate eligibility, context guards, applicability and feature predicates in order; sum matched finite weights by label, clamp scores, resolve equal scores by declared policy.
+- Parameters: Rules, weights, priorities, score bounds, unknown policy, conflict policy and optional complete tie order.
+- Invariants: Score components and clamping bounds remain inspectable; no statistical normalization is claimed.
+- Edge cases and failure: Missing fields withhold, reject or unmatch per policy; tied labels error unless resolved; malformed/nonfinite values fail. Score normalization beyond clamping is not implemented.
+- Complexity: O(RP + R log R) for R rules and at most P predicates per rule, plus sorting trace/scores.
+- Validation: tests/test_foundations_007.py::RuleTests.
+- Maturity: Partially implemented
+- Repository fidelity: genuine partial implementation; executable weighted table, no normalization basis beyond clamping
+- Unresolved fields: score normalization basis from the broader target
 
 ## REL-004 — Directed graph traversal with cycle detection
 
 - Purpose: Directed graph traversal with cycle detection
-- Inputs: Directed entity assignment map and rule table.
-- Outputs: Chains, roots, cycles, and reciprocal pairs.
-- Operation: Traverse a functional directed graph and detect cycles.
-- Parameters: Unresolved.
-- Invariants: Wrap-equivalent inputs have equivalent results.; Required edge direction and type survive transformation.
-- Edge cases and failure: Unresolved.
-- Complexity: Not established.
-- Validation: Define periodicity, wrap, zero-period, and phase-boundary tests.
-- Maturity: Specified
-- Repository fidelity: related independent implementation
-- Unresolved fields: configurable_parameters, edge_cases_and_failures, complexity
+- Inputs: Explicit directed nodes and typed, provenanced edges; optional edge-type filter.
+- Outputs: Incoming/outgoing edges, reachable IDs, simple cycles and dependency order for DAGs.
+- Operation: Directed traversal, cycle enumeration and Kahn topological ordering. Functional assignment rules are not implemented.
+- Parameters: Duplicate-ID policy, missing-node policy, edge-type filter.
+- Invariants: Direction, edge type and provenance survive round trips; undirected components remain separate utilities.
+- Edge cases and failure: Missing nodes and conflicting edge IDs fail; optional placeholders disclose missing nodes; cyclic dependency ordering raises GraphCycleError.
+- Complexity: Reachability O(V+E); dependency order O((V+E) log V); simple cycle enumeration may be exponential in dense graphs.
+- Validation: tests/test_foundations_007.py::DirectedGraphTests.
+- Maturity: Partially implemented
+- Repository fidelity: genuine partial implementation; general traversal exists, functional assignment chains/roots/reciprocal outputs remain
+- Unresolved fields: assignment adapter and dedicated chain/root/reciprocal output
 
 ## REL-005 — Small motif recognition in a typed graph
 
@@ -89,7 +89,7 @@ Related executable code is recorded separately from implementation of the target
 - Complexity: Not established.
 - Validation: Define directedness, missing-node, cycle, and duplicate-edge tests.
 - Maturity: Specified
-- Repository fidelity: implemented prerequisite only
+- Repository fidelity: implemented prerequisite only; DirectedGraph stores typed outputs but does not normalize tolerances or evaluate relative motion
 - Unresolved fields: configurable_parameters, edge_cases_and_failures, complexity
 
 ## REL-007 — Spatial and categorical salience
@@ -110,17 +110,17 @@ Related executable code is recorded separately from implementation of the target
 ## REL-008 — Contextual rule activation
 
 - Purpose: Contextual rule activation
-- Inputs: Context, typed features, and guarded rules.
-- Outputs: Active rule IDs and evaluation trace.
-- Operation: Evaluate predicates with explicit precedence.
+- Inputs: Context and feature mappings with typed Rule records carrying separate eligibility, guards and applicability.
+- Outputs: Matched, unmatched and withheld rule IDs plus ordered evaluation trace.
+- Operation: Evaluate a fixed predicate vocabulary, priority-sort rules, check eligibility/context/applicability/conditions in order, and apply declared unknown and conflict policies.
 - Parameters: Guards, precedence, unknown-context policy.
-- Invariants: Unresolved.
-- Edge cases and failure: Unknown context must not activate a rule silently.
-- Complexity: Not established.
-- Validation: Truth table and precedence tests.
-- Maturity: Specified
-- Repository fidelity: specification only
-- Unresolved fields: semantic_invariants, complexity
+- Invariants: Unknown context never silently activates a rule; evaluation and rule-table fingerprint are deterministic.
+- Edge cases and failure: Missing context is withheld by default or explicitly rejected/unmatched; tied scores require a conflict policy.
+- Complexity: O(RP + R log R) for R rules and P predicates per rule.
+- Validation: tests/test_foundations_007.py::RuleTests.test_context_activation_unknown_and_trace, test_conflict_priority_tie_and_bounds and test_eligibility_and_applicability_are_distinct.
+- Maturity: Partially implemented
+- Repository fidelity: genuine partial implementation; activation and trace exist, domain-specific eligibility semantics are caller-owned
+- Unresolved fields: external ontology eligibility adapters
 
 ## REL-009 — Tiered optional feature evaluator
 

@@ -7,7 +7,7 @@ backend-path = ["."]
 name = "engine-primitives-evidence"
 version = "0.1.0"
 requires-python = ">=3.11"
-dependencies = ["engine-primitives-core>=0.1.0"]
+dependencies = ["engine-primitives-core>=0.1.0", "engine-primitives-relations>=0.1.0"]
 description = "Local-first, domain-neutral evidence components"
 
 [tool.setuptools.packages.find]

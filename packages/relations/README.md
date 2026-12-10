@@ -1,6 +1,6 @@
 # Engine Primitives: relations
 
-Periodic distance, tolerance matching, and undirected connected components.
+Periodic distance, tolerance matching, undirected connected components, and typed directed graphs.
 
 Python 3.11+; standard-library runtime. Dependencies: Core.
 

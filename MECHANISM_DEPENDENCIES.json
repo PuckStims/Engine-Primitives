@@ -31,11 +31,11 @@
     },
     {
       "id": "REL-003",
-      "maturity": "Specified"
+      "maturity": "Partially implemented"
     },
     {
       "id": "REL-004",
-      "maturity": "Specified"
+      "maturity": "Partially implemented"
     },
     {
       "id": "REL-005",
@@ -51,7 +51,7 @@
     },
     {
       "id": "REL-008",
-      "maturity": "Specified"
+      "maturity": "Partially implemented"
     },
     {
       "id": "CRT-001",
@@ -75,7 +75,7 @@
     },
     {
       "id": "FND-005",
-      "maturity": "Partially implemented"
+      "maturity": "Implemented"
     },
     {
       "id": "TMP-001",
@@ -99,7 +99,7 @@
     },
     {
       "id": "TMP-006",
-      "maturity": "Specified"
+      "maturity": "Partially implemented"
     },
     {
       "id": "REL-010",
@@ -143,7 +143,7 @@
     },
     {
       "id": "EVD-003",
-      "maturity": "Specified"
+      "maturity": "Partially implemented"
     },
     {
       "id": "TMP-013",
@@ -359,7 +359,7 @@
     },
     {
       "id": "EVD-009",
-      "maturity": "Specified"
+      "maturity": "Partially implemented"
     },
     {
       "id": "CRT-007",
@@ -606,6 +606,24 @@
       "to": "CRT-008",
       "kind": "optional",
       "basis": "Versioned profiles can identify registry methodology."
+    },
+    {
+      "from": "REL-004",
+      "to": "EVD-009",
+      "kind": "required",
+      "basis": "Shared-origin grouping consumes typed directed graph edges."
+    },
+    {
+      "from": "REL-008",
+      "to": "REL-003",
+      "kind": "required",
+      "basis": "Weighted classifier evaluates contextual guards before scoring matched rules."
+    },
+    {
+      "from": "FND-005",
+      "to": "CRT-007",
+      "kind": "required",
+      "basis": "Claim policy records a versioned methodology profile."
     }
   ],
   "overlap_without_equivalence": [

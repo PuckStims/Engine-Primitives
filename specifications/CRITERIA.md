@@ -97,12 +97,12 @@ Related executable code is recorded separately from implementation of the target
 - Purpose: Decision provenance with explicit rejection reasons
 - Inputs: ClaimEvidence, claim ID, and ClaimPolicy.
 - Outputs: Eligibility state, reasons, IDs; no attempt ledger.
-- Operation: Evaluate group count, confidence, opposition thresholds.
+- Operation: Require positive support intensity, then evaluate group count, confidence, and opposition thresholds.
 - Parameters: Minimum groups, confidence floor, opposition ceiling, missing behavior.
 - Invariants: Confidence and magnitude remain distinct; opposition is preserved.
-- Edge cases and failure: Zero-strength support can pass; missing evidence is explicit.
+- Edge cases and failure: Zero-strength or zero-relevance records remain traceable but cannot supply affirmative support; missing evidence is explicit. No persistent attempt ledger.
 - Complexity: O(G) plus copied IDs.
-- Validation: Current synthetic package tests; no whole-system or empirical equivalence claim.
+- Validation: tests/test_adversarial_assumptions.py::KnownDefectContracts.test_zero_strength_support_is_ineligible and tests/test_foundations_007.py::P0RegressionTests.test_zero_relevance_mixed_opposition_and_missing.
 - Maturity: Partially implemented
 - Repository fidelity: genuine partial implementation
 - Unresolved fields: none

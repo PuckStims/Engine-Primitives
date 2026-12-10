@@ -2,9 +2,9 @@
   "schema_version": "1.1",
   "scope": "independent computational contracts and explicitly deferred capabilities",
   "counts": {
-    "Specified": 97,
-    "Implemented": 2,
-    "Partially implemented": 6,
+    "Specified": 91,
+    "Implemented": 3,
+    "Partially implemented": 11,
     "Experimental": 21,
     "Conceptual": 4
   },
@@ -232,62 +232,70 @@
       "family": "relations",
       "name": "Weighted rule-table classifier",
       "computational_purpose": "Weighted rule-table classifier",
-      "input_contract": "Features, context, and an explicit condition table.",
-      "output_contract": "Scores, classes, and matched-rule trace.",
-      "mathematical_or_logical_operation": "Evaluate conditions, apply weights, bound scores.",
-      "configurable_parameters": "Rules, weights, bounds, tie order.",
+      "input_contract": "Finite feature/context mappings and versioned typed rule table.",
+      "output_contract": "Raw and bounded per-label scores, selected class and matched/unmatched/withheld contribution trace.",
+      "mathematical_or_logical_operation": "Evaluate typed predicates, sum matched weights, clamp and resolve score ties by policy.",
+      "configurable_parameters": "Rules, finite weights, priorities, bounds, unknown/conflict policies and tie order.",
       "semantic_invariants": [
-        "Score components and normalization basis remain inspectable."
+        "Per-rule contributions and score bounds are inspectable.",
+        "Unknown input never silently matches."
       ],
-      "edge_cases_and_failures": "Missing and conflicting rules.",
-      "complexity": null,
-      "validation_requirements": "Table boundaries and weight sensitivity.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No independent implementation.",
-      "implementation_path": null,
+      "edge_cases_and_failures": "Tied labels fail unless declared policy resolves them; malformed/nonfinite inputs fail.",
+      "complexity": "O(RP + R log R) for R rules and P predicates per rule.",
+      "validation_requirements": "tests/test_foundations_007.py::RuleTests.test_conflict_priority_tie_and_bounds; tests/test_foundations_007.py::RuleTests.test_context_activation_unknown_and_trace",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Versioned declarative weighted rule evaluation with raw/bounded scores and per-rule contribution trace; population normalization absent.",
+      "implementation_path": "packages/rules/src/engine_primitives/rules",
       "excluded_ontology": true,
       "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
-      "repository_fidelity": "specification only",
-      "neutral_symbols": [],
-      "test_assertions": [],
-      "contract_basis": "proposed neutral pattern",
-      "unresolved_fields": [
-        "complexity"
-      ]
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.rules.table.RuleTable",
+        "engine_primitives.rules.table.RuleTable.evaluate"
+      ],
+      "test_assertions": [
+        "tests/test_foundations_007.py::RuleTests.test_conflict_priority_tie_and_bounds",
+        "tests/test_foundations_007.py::RuleTests.test_context_activation_unknown_and_trace"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": [],
+      "related_implementation_only": false,
+      "remaining_target_requirements": "Normalization basis beyond explicit clamping bounds."
     },
     {
       "id": "REL-004",
       "family": "relations",
       "name": "Directed graph traversal with cycle detection",
       "computational_purpose": "Directed graph traversal with cycle detection",
-      "input_contract": "Directed entity assignment map and rule table.",
-      "output_contract": "Chains, roots, cycles, and reciprocal pairs.",
-      "mathematical_or_logical_operation": "Traverse a functional directed graph and detect cycles.",
-      "configurable_parameters": null,
+      "input_contract": "Typed directed nodes/edges with explicit provenance and policies.",
+      "output_contract": "Incoming/outgoing edges, reachability, simple cycles and DAG dependency order.",
+      "mathematical_or_logical_operation": "Directed traversal, simple-cycle enumeration, Kahn ordering.",
+      "configurable_parameters": "Duplicate-ID and missing-node policies; optional edge-type filter.",
       "semantic_invariants": [
-        "Wrap-equivalent inputs have equivalent results.",
-        "Required edge direction and type survive transformation."
+        "Direction/type/provenance survive serialization.",
+        "Undirected components remain separate."
       ],
-      "edge_cases_and_failures": null,
-      "complexity": null,
-      "validation_requirements": "Define periodicity, wrap, zero-period, and phase-boundary tests.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No implementation of this target contract.",
-      "implementation_path": null,
-      "repository_fidelity": "related independent implementation",
+      "edge_cases_and_failures": "Missing nodes/conflicting IDs fail; optional placeholders disclose absence; cyclic dependency order fails.",
+      "complexity": "Reachability O(V+E); DAG order O((V+E) log V); cycle enumeration can be exponential.",
+      "validation_requirements": "tests/test_foundations_007.py::DirectedGraphTests.test_direction_topology_serialization_and_undirected_separation; tests/test_foundations_007.py::DirectedGraphTests.test_cycles_disconnected_conflicts_and_missing_nodes",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Directed typed traversal, reachability, cycles and dependency ordering; functional assignment adapter and dedicated chain/root outputs absent.",
+      "implementation_path": "packages/relations/src/engine_primitives/relations",
+      "repository_fidelity": "genuine partial implementation",
       "neutral_symbols": [
-        "engine_primitives.relations.graph.connected_components"
+        "engine_primitives.relations.directed.DirectedGraph",
+        "engine_primitives.relations.directed.DirectedGraph.reachable",
+        "engine_primitives.relations.directed.DirectedGraph.cycles",
+        "engine_primitives.relations.directed.DirectedGraph.dependency_order"
       ],
       "test_assertions": [
-        "tests/test_engines.py::RelationTests.test_wrap_boundary_and_components"
+        "tests/test_foundations_007.py::DirectedGraphTests.test_direction_topology_serialization_and_undirected_separation",
+        "tests/test_foundations_007.py::DirectedGraphTests.test_cycles_disconnected_conflicts_and_missing_nodes"
       ],
-      "related_implementation_only": true,
-      "contract_basis": "target specification",
-      "unresolved_fields": [
-        "configurable_parameters",
-        "edge_cases_and_failures",
-        "complexity"
-      ]
+      "related_implementation_only": false,
+      "contract_basis": "executable subset",
+      "unresolved_fields": [],
+      "remaining_target_requirements": "Functional assignment adapter and dedicated chains/roots/reciprocal output."
     },
     {
       "id": "REL-005",
@@ -333,11 +341,12 @@
       "complexity": null,
       "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
       "implementation_maturity": "Specified",
-      "implemented_scope": "No implementation of this target contract.",
+      "implemented_scope": "Typed directed graph is an output representation prerequisite only; tolerance normalization and relative motion are unimplemented.",
       "implementation_path": null,
       "repository_fidelity": "implemented prerequisite only",
       "neutral_symbols": [
-        "engine_primitives.relations.graph.relation_matches"
+        "engine_primitives.relations.graph.relation_matches",
+        "engine_primitives.relations.directed.DirectedGraph"
       ],
       "test_assertions": [
         "tests/test_engines.py::RelationTests.test_wrap_boundary_and_components"
@@ -348,7 +357,8 @@
         "configurable_parameters",
         "edge_cases_and_failures",
         "complexity"
-      ]
+      ],
+      "remaining_target_requirements": "Typed pairwise feature extractor using position records, normalized tolerances and relative motion; no such extractor exists."
     },
     {
       "id": "REL-007",
@@ -383,27 +393,36 @@
       "family": "relations",
       "name": "Contextual rule activation",
       "computational_purpose": "Contextual rule activation",
-      "input_contract": "Context, typed features, and guarded rules.",
-      "output_contract": "Active rule IDs and evaluation trace.",
-      "mathematical_or_logical_operation": "Evaluate predicates with explicit precedence.",
-      "configurable_parameters": "Guards, precedence, unknown-context policy.",
-      "semantic_invariants": [],
-      "edge_cases_and_failures": "Unknown context must not activate a rule silently.",
-      "complexity": null,
-      "validation_requirements": "Truth table and precedence tests.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No independent implementation.",
-      "implementation_path": null,
+      "input_contract": "Context/features mappings and typed rules with separate eligibility, guards and applicability.",
+      "output_contract": "Matched, unmatched and withheld IDs with ordered stage-specific trace.",
+      "mathematical_or_logical_operation": "Evaluate fixed predicate vocabulary by eligibility, context, applicability and condition stages in priority order.",
+      "configurable_parameters": "Predicates, priority, unknown policy and conflict policy.",
+      "semantic_invariants": [
+        "Unknown context never silently activates a rule.",
+        "Ineligible and inapplicable are distinct outcomes."
+      ],
+      "edge_cases_and_failures": "Missing context withholds/rejects/unmatches per policy; ambiguity raises RuleConflictError.",
+      "complexity": "O(RP + R log R) for R rules and P predicates per rule.",
+      "validation_requirements": "tests/test_foundations_007.py::RuleTests.test_context_activation_unknown_and_trace; tests/test_foundations_007.py::RuleTests.test_eligibility_and_applicability_are_distinct",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Separate eligibility, contextual guards, applicability and conditions with unknown policies, priority and trace; ontology-specific predicates remain caller-owned.",
+      "implementation_path": "packages/rules/src/engine_primitives/rules",
       "excluded_ontology": true,
       "ontology_policy": "Fixed application rules and associations are excluded; the algorithmic pattern is specified.",
-      "repository_fidelity": "specification only",
-      "neutral_symbols": [],
-      "test_assertions": [],
-      "contract_basis": "proposed neutral pattern",
-      "unresolved_fields": [
-        "semantic_invariants",
-        "complexity"
-      ]
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.rules.table.Predicate",
+        "engine_primitives.rules.table.Rule",
+        "engine_primitives.rules.table.RuleTable.evaluate"
+      ],
+      "test_assertions": [
+        "tests/test_foundations_007.py::RuleTests.test_context_activation_unknown_and_trace",
+        "tests/test_foundations_007.py::RuleTests.test_eligibility_and_applicability_are_distinct"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": [],
+      "related_implementation_only": false,
+      "remaining_target_requirements": "Ontology-specific eligibility adapter, if required by an application."
     },
     {
       "id": "CRT-001",
@@ -553,28 +572,32 @@
       "family": "foundations",
       "name": "Versioned calculation policy profile",
       "computational_purpose": "Versioned calculation policy profile",
-      "input_contract": "Methodology name, version, and mapping.",
-      "output_contract": "MethodologyProfile with string and Mapping-type checks.",
-      "mathematical_or_logical_operation": "Validate nonempty strings and mapping type; do not traverse parameters.",
-      "configurable_parameters": "Name, version, mapping.",
-      "semantic_invariants": [],
-      "edge_cases_and_failures": "Parameter contents remain mutable and unvalidated.",
-      "complexity": "O(1) for current checks.",
-      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
-      "implementation_maturity": "Partially implemented",
-      "implemented_scope": "Versioned methodology profile metadata.",
+      "input_contract": "Nonempty methodology name/version and finite JSON-like nested mapping.",
+      "output_contract": "Immutable MethodologyProfile, canonical dictionary and SHA-256 fingerprint.",
+      "mathematical_or_logical_operation": "Recursively snapshot/validate, sort mapping keys and hash canonical UTF-8 JSON.",
+      "configurable_parameters": "Name, version, nested parameters; package release version is independent.",
+      "semantic_invariants": [
+        "Caller mutation cannot alter the profile or its fingerprint.",
+        "Mapping key order cannot change identity."
+      ],
+      "edge_cases_and_failures": "Unsupported types, empty keys and nonfinite values raise ValidationError.",
+      "complexity": "O(N log K) over nested values and mapping keys.",
+      "validation_requirements": "tests/test_foundations_007.py::P0RegressionTests.test_nested_profile_snapshot_fingerprint_and_schema",
+      "implementation_maturity": "Implemented",
+      "implemented_scope": "Recursively snapshotted, versioned methodology profile with stable content fingerprint.",
       "implementation_path": "packages/core/src/engine_primitives/core",
-      "repository_fidelity": "genuine partial implementation",
+      "repository_fidelity": "complete implementation",
       "neutral_symbols": [
-        "engine_primitives.core.contracts.MethodologyProfile"
+        "engine_primitives.core.contracts.MethodologyProfile",
+        "engine_primitives.core.codec.freeze_json",
+        "engine_primitives.core.codec.content_fingerprint"
       ],
       "test_assertions": [
-        "tests/test_engines.py::GovernanceTests.test_allowed_with_conflict_recorded"
+        "tests/test_foundations_007.py::P0RegressionTests.test_nested_profile_snapshot_fingerprint_and_schema"
       ],
       "contract_basis": "executable subset",
-      "unresolved_fields": [
-        "semantic_invariants"
-      ]
+      "unresolved_fields": [],
+      "related_implementation_only": false
     },
     {
       "id": "TMP-001",
@@ -728,28 +751,34 @@
       "family": "temporal",
       "name": "Canonical event envelope and provenance adapter",
       "computational_purpose": "Canonical event envelope and provenance adapter",
-      "input_contract": "Scanner event dictionary",
-      "output_contract": "Stable event ID method family timing confidence trace",
-      "mathematical_or_logical_operation": "Schema normalization stable hashing and missing-data disclosure",
-      "configurable_parameters": null,
+      "input_contract": "Explicit event ID, UTC-aware closed interval, provenance, value state, source links.",
+      "output_contract": "CanonicalEvent with deterministic JSON, full-record fingerprint, ID-independent content identity and replay reconciliation.",
+      "mathematical_or_logical_operation": "Normalize timestamps to UTC, snapshot payload, hash canonical serialization; reject conflicting IDs.",
+      "configurable_parameters": "Caller-supplied identity and source relationships; scanner adapter absent.",
       "semantic_invariants": [
-        "Event identity, order, and interval boundaries remain explicit."
+        "Interval boundaries and provenance survive round trips.",
+        "Missing, unavailable, neutral and zero remain distinct."
       ],
-      "edge_cases_and_failures": null,
-      "complexity": null,
-      "validation_requirements": "Define interval-closure, ordering, overlap, and continuity tests.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No stable independent implementation.",
-      "implementation_path": null,
-      "repository_fidelity": "specification only",
-      "neutral_symbols": [],
-      "test_assertions": [],
-      "contract_basis": "target specification",
-      "unresolved_fields": [
-        "configurable_parameters",
-        "edge_cases_and_failures",
-        "complexity"
-      ]
+      "edge_cases_and_failures": "Naive/reversed intervals, self-reference, unresolved/cyclic supersession and conflicting IDs fail.",
+      "complexity": "O(N log N) reconciliation sort plus payload hashing.",
+      "validation_requirements": "tests/test_foundations_007.py::CanonicalRecordTests.test_value_distinctions_and_timezone; tests/test_foundations_007.py::CanonicalRecordTests.test_event_identity_conflict_supersession_and_round_trip",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Typed canonical event, UTC closed interval, content fingerprint and replay reconciliation; scanner adapter absent.",
+      "implementation_path": "packages/core/src/engine_primitives/core",
+      "repository_fidelity": "genuine partial implementation",
+      "neutral_symbols": [
+        "engine_primitives.core.records.TimeInterval",
+        "engine_primitives.core.records.CanonicalEvent",
+        "engine_primitives.core.records.reconcile_events"
+      ],
+      "test_assertions": [
+        "tests/test_foundations_007.py::CanonicalRecordTests.test_value_distinctions_and_timezone",
+        "tests/test_foundations_007.py::CanonicalRecordTests.test_event_identity_conflict_supersession_and_round_trip"
+      ],
+      "contract_basis": "executable subset",
+      "unresolved_fields": [],
+      "related_implementation_only": false,
+      "remaining_target_requirements": "Scanner dictionary adapter, method-family and confidence trace normalization."
     },
     {
       "id": "REL-010",
@@ -1044,34 +1073,33 @@
       "family": "evidence",
       "name": "Typed evidence intermediate representation",
       "computational_purpose": "Typed evidence intermediate representation",
-      "input_contract": "Heterogeneous event records with method metadata.",
-      "output_contract": "Canonical evidence records with stable IDs and provenance.",
-      "mathematical_or_logical_operation": "Normalize fields and generate stable identities.",
-      "configurable_parameters": null,
+      "input_contract": "Explicit evidence ID, claim, interval, provenance, value state, polarity and separate optional measures.",
+      "output_contract": "EvidenceRecord with JSON, full-record fingerprint, ID-independent content identity and explicit Observation adapter.",
+      "mathematical_or_logical_operation": "Validate typed fields, reconcile duplicate IDs and preserve declared supersession/source links.",
+      "configurable_parameters": "Caller supplies independence group; confidence is not assumed calibrated.",
       "semantic_invariants": [
-        "Confidence and magnitude remain distinct; opposition is preserved."
+        "Magnitude, relevance, confidence and polarity remain distinct.",
+        "Distinct source IDs do not prove independence."
       ],
-      "edge_cases_and_failures": null,
-      "complexity": null,
-      "validation_requirements": "Define duplicate, opposing, missing, and provenance-preservation tests.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No implementation of this target contract.",
-      "implementation_path": null,
-      "repository_fidelity": "implemented prerequisite only",
+      "edge_cases_and_failures": "Missing numeric measures block Observation conversion; conflicting IDs, supersession cycles and nonfinite measures fail.",
+      "complexity": "O(N log N) reconciliation sort plus payload hashing.",
+      "validation_requirements": "tests/test_foundations_007.py::CanonicalRecordTests.test_evidence_contract_and_explicit_independence",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Typed evidence record with distinct measures and explicit source identity; heterogeneous adapters and generated IDs absent.",
+      "implementation_path": "packages/evidence/src/engine_primitives/evidence",
+      "repository_fidelity": "genuine partial implementation",
       "neutral_symbols": [
-        "engine_primitives.evidence.synthesis.Observation",
-        "engine_primitives.evidence.synthesis.ClaimEvidence"
+        "engine_primitives.evidence.records.EvidenceRecord",
+        "engine_primitives.evidence.records.reconcile_evidence",
+        "engine_primitives.evidence.records.to_observation"
       ],
       "test_assertions": [
-        "tests/test_engines.py::EvidenceTests.test_duplicate_and_contradiction_separate"
+        "tests/test_foundations_007.py::CanonicalRecordTests.test_evidence_contract_and_explicit_independence"
       ],
-      "related_implementation_only": true,
-      "contract_basis": "target specification",
-      "unresolved_fields": [
-        "configurable_parameters",
-        "edge_cases_and_failures",
-        "complexity"
-      ]
+      "related_implementation_only": false,
+      "contract_basis": "executable subset",
+      "unresolved_fields": [],
+      "remaining_target_requirements": "Heterogeneous source adapters and generated-ID policy."
     },
     {
       "id": "TMP-013",
@@ -2502,29 +2530,35 @@
       "family": "state",
       "name": "Finite-state lifecycle with memory",
       "computational_purpose": "Finite-state lifecycle with memory",
-      "input_contract": "AgentState, unique AgentEvent, hysteresis thresholds.",
-      "output_contract": "Updated two-mode state, IDs, provenance; no episode count.",
-      "mathematical_or_logical_operation": "Clamp additive delta, apply REST/ACTIVE hysteresis.",
-      "configurable_parameters": "Entry/exit thresholds and event delta.",
+      "input_contract": "AgentState, AgentEvent with stable ID and finite delta, entry/exit thresholds.",
+      "output_contract": "Updated two-mode state with event IDs, provenance and fingerprints; typed conflict error.",
+      "mathematical_or_logical_operation": "Clamp additive delta; apply hysteresis; compare replay payload fingerprint before idempotence.",
+      "configurable_parameters": "Finite delta in [-1,1], 0 <= exit < enter <= 1.",
       "semantic_invariants": [
-        "Wrap-equivalent inputs have equivalent results."
+        "Identical replay is idempotent.",
+        "Conflicting replay cannot change state silently."
       ],
-      "edge_cases_and_failures": "Conflicting repeated event ID is ignored.",
-      "complexity": "O(E) for E prior event IDs.",
-      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "edge_cases_and_failures": "Conflicting ID raises EventConflictError; legacy state with events but no fingerprints raises StateMigrationError.",
+      "complexity": "O(E) lookup in prior event IDs, plus serialization cost.",
+      "validation_requirements": "tests/test_adversarial_assumptions.py::KnownDefectContracts.test_conflicting_repeated_event_id_fails; tests/test_foundations_007.py::P0RegressionTests.test_conflicting_event_replay_after_save_load",
       "implementation_maturity": "Partially implemented",
-      "implemented_scope": "Two-mode hysteresis only",
+      "implemented_scope": "Two-mode hysteresis with event content fingerprints, identical replay idempotence and conflict rejection; multi-mode episodes absent.",
       "implementation_path": "packages/agent/src/engine_primitives/agent",
       "repository_fidelity": "genuine partial implementation",
       "neutral_symbols": [
         "engine_primitives.agent.state.AgentState",
-        "engine_primitives.agent.state.apply_event"
+        "engine_primitives.agent.state.AgentEvent",
+        "engine_primitives.agent.state.apply_event",
+        "engine_primitives.agent.state.load_state"
       ],
       "test_assertions": [
-        "tests/test_engines.py::AgentTests.test_hysteresis_idempotence_and_persistence"
+        "tests/test_adversarial_assumptions.py::KnownDefectContracts.test_conflicting_repeated_event_id_fails",
+        "tests/test_foundations_007.py::P0RegressionTests.test_conflicting_event_replay_after_save_load"
       ],
       "contract_basis": "executable subset",
-      "unresolved_fields": []
+      "unresolved_fields": [],
+      "related_implementation_only": false,
+      "remaining_target_requirements": "Episode count and multi-mode lifecycle."
     },
     {
       "id": "REL-014",
@@ -2623,64 +2657,65 @@
       "family": "evidence",
       "name": "Graph-based evidence deduplication",
       "computational_purpose": "Graph-based evidence deduplication",
-      "input_contract": "Signals and typed anchor links.",
-      "output_contract": "Coherence components and diverse methods.",
-      "mathematical_or_logical_operation": "Construct typed evidence edges and deduplicate support.",
-      "configurable_parameters": null,
+      "input_contract": "DirectedGraph and explicit evidence IDs linked by shared_origin/duplicate_of edges.",
+      "output_contract": "Deterministic shared-origin components only; no coherence score or deduplicated support.",
+      "mathematical_or_logical_operation": "Weak-connect only the two declared provenance edge types.",
+      "configurable_parameters": "Fixed relation type filter; no inferred source independence.",
       "semantic_invariants": [
-        "Required edge direction and type survive transformation.",
-        "Confidence and magnitude remain distinct; opposition is preserved."
+        "Correlation edges do not become provenance edges.",
+        "Graph direction/type remain available."
       ],
-      "edge_cases_and_failures": null,
-      "complexity": null,
-      "validation_requirements": "Define directedness, missing-node, cycle, and duplicate-edge tests.",
-      "implementation_maturity": "Specified",
-      "implemented_scope": "No implementation of this target contract.",
-      "implementation_path": null,
-      "repository_fidelity": "implemented prerequisite only",
+      "edge_cases_and_failures": "Missing graph nodes and duplicate requested IDs raise ValidationError.",
+      "complexity": "O(V+E) excluding graph construction.",
+      "validation_requirements": "tests/test_foundations_007.py::DirectedGraphTests.test_shared_origin_does_not_claim_independence",
+      "implementation_maturity": "Partially implemented",
+      "implemented_scope": "Explicit shared-origin components only; coherence, method diversity and claim deduplication absent.",
+      "implementation_path": "packages/evidence/src/engine_primitives/evidence",
+      "repository_fidelity": "genuine partial implementation",
       "neutral_symbols": [
-        "engine_primitives.evidence.synthesis.synthesize"
+        "engine_primitives.evidence.graph_links.shared_origin_components",
+        "engine_primitives.relations.directed.DirectedGraph"
       ],
       "test_assertions": [
-        "tests/test_engines.py::EvidenceTests.test_duplicate_and_contradiction_separate"
+        "tests/test_foundations_007.py::DirectedGraphTests.test_shared_origin_does_not_claim_independence"
       ],
-      "related_implementation_only": true,
-      "contract_basis": "target specification",
-      "unresolved_fields": [
-        "configurable_parameters",
-        "edge_cases_and_failures",
-        "complexity"
-      ]
+      "related_implementation_only": false,
+      "contract_basis": "executable subset",
+      "unresolved_fields": [],
+      "remaining_target_requirements": "Coherence, method diversity and support deduplication integrated with synthesis."
     },
     {
       "id": "CRT-007",
       "family": "criteria",
       "name": "Decision provenance with explicit rejection reasons",
       "computational_purpose": "Decision provenance with explicit rejection reasons",
-      "input_contract": "ClaimEvidence, claim ID, and ClaimPolicy.",
-      "output_contract": "Eligibility state, reasons, IDs; no attempt ledger.",
-      "mathematical_or_logical_operation": "Evaluate group count, confidence, opposition thresholds.",
-      "configurable_parameters": "Minimum groups, confidence floor, opposition ceiling, missing behavior.",
+      "input_contract": "ClaimEvidence or None, claim ID and ClaimPolicy.",
+      "output_contract": "Eligibility with decision state, explicit reasons and supporting IDs; no persistent attempt ledger.",
+      "mathematical_or_logical_operation": "Require positive support intensity; compare group count, confidence and opposition thresholds.",
+      "configurable_parameters": "Minimum support groups, confidence floor, opposition ceiling, missing behavior.",
       "semantic_invariants": [
-        "Confidence and magnitude remain distinct; opposition is preserved."
+        "Confidence, magnitude and polarity remain separate.",
+        "Zero strength cannot establish affirmative support."
       ],
-      "edge_cases_and_failures": "Zero-strength support can pass; missing evidence is explicit.",
-      "complexity": "O(G) plus copied IDs.",
-      "validation_requirements": "Current synthetic package tests; no whole-system or empirical equivalence claim.",
+      "edge_cases_and_failures": "Missing evidence follows policy; nonfinite observations fail before aggregation.",
+      "complexity": "O(G) over groups plus copied IDs.",
+      "validation_requirements": "tests/test_adversarial_assumptions.py::KnownDefectContracts.test_zero_strength_support_is_ineligible; tests/test_foundations_007.py::P0RegressionTests.test_zero_relevance_mixed_opposition_and_missing",
       "implementation_maturity": "Partially implemented",
-      "implemented_scope": "Explicit acceptance/rejection reasons",
+      "implemented_scope": "Positive-strength claim gate with explicit rejection reasons; persistent attempt ledger absent.",
       "implementation_path": "packages/governance/src/engine_primitives/governance",
       "repository_fidelity": "genuine partial implementation",
       "neutral_symbols": [
         "engine_primitives.governance.claims.evaluate_claim",
-        "engine_primitives.governance.claims.Eligibility"
+        "engine_primitives.evidence.synthesis.synthesize"
       ],
       "test_assertions": [
-        "tests/test_engines.py::GovernanceTests.test_missing_and_independence",
-        "tests/test_engines.py::GovernanceTests.test_opposition_and_wrong_claim"
+        "tests/test_adversarial_assumptions.py::KnownDefectContracts.test_zero_strength_support_is_ineligible",
+        "tests/test_foundations_007.py::P0RegressionTests.test_zero_relevance_mixed_opposition_and_missing"
       ],
       "contract_basis": "executable subset",
-      "unresolved_fields": []
+      "unresolved_fields": [],
+      "related_implementation_only": false,
+      "remaining_target_requirements": "Persistent attempt ledger."
     },
     {
       "id": "STA-005",

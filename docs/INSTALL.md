@@ -12,11 +12,12 @@ From the repository root, build wheels in dependency order:
     python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir build/wheels packages/governance
     python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir build/wheels packages/composition
     python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir build/wheels packages/agent
+    python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir build/wheels packages/rules
     python -m pip wheel --no-index --no-deps --no-build-isolation --wheel-dir build/wheels packages/demos
 
 Then install into an isolated target:
 
-    python -m pip install --no-index --find-links build/wheels --target build/install engine-primitives-demos
+    python -m pip install --no-index --find-links build/wheels --target build/install engine-primitives-demos engine-primitives-rules
 
 Set PYTHONPATH to build/install or activate an isolated environment, then run python -m engine_primitives.demos all --state-file build/demo-state.json.
 

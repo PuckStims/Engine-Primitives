@@ -1,46 +1,114 @@
 {
-  "schema_version": "1.1",
-  "audit": "independent adversarial verification",
+  "directive_006_baseline": {
+    "schema_version": "1.1",
+    "audit": "independent adversarial verification",
+    "mechanism_count": 130,
+    "mechanism_maturity": {
+      "Specified": 97,
+      "Implemented": 2,
+      "Partially implemented": 6,
+      "Experimental": 21,
+      "Conceptual": 4
+    },
+    "repository_fidelity": {
+      "implemented prerequisite only": 15,
+      "specification only": 95,
+      "complete implementation": 2,
+      "related independent implementation": 8,
+      "genuine partial implementation": 6,
+      "conceptual proposal": 4
+    },
+    "contract_gaps": {
+      "configurable_parameters": 99,
+      "semantic_invariants": 48,
+      "edge_cases_and_failures": 99,
+      "complexity": 122,
+      "output_contract": 4
+    },
+    "tests": {
+      "run": 23,
+      "ordinary_passed": 20,
+      "expected_failures_exposing_known_defects": 3,
+      "unexpected_failures": 0
+    },
+    "synthetic_demos": {
+      "run": 7,
+      "equivalent_to_prior_synthetic_fixture": true,
+      "equivalence_scope": "CLI outputs on seven synthetic fixtures only."
+    },
+    "packaging": {
+      "offline_wheels": 9,
+      "offline_source_distributions": 9,
+      "isolated_install": true,
+      "installed_package_imports": 9,
+      "distribution_payloads_byte_matched": 88,
+      "copyright_notice_in_every_distribution": true
+    },
+    "dependencies": {
+      "external_runtime_imports": 0,
+      "undeclared_internal_imports": 0,
+      "external_project_needed_at_runtime_build_or_test": false
+    },
+    "neutrality": {
+      "current_file_hits": 0,
+      "current_path_hits": 0,
+      "distribution_hits": 0,
+      "reachable_history_hits": 0,
+      "initial_local_root_hits_before_correction": 16,
+      "required_legal_attribution_occurrences": 21,
+      "ambiguous_terms_reviewed": [
+        "mathematical sign",
+        "geographic longitude",
+        "reporting and topic labels",
+        "provenance source labels"
+      ]
+    },
+    "known_defects": [
+      "Zero-strength support may pass claim eligibility.",
+      "Methodology parameters can mutate after profile construction.",
+      "Conflicting repeated event IDs are silently ignored."
+    ],
+    "limitations": [
+      "Passing tests includes three expected failures and does not establish all desired contracts.",
+      "Synthetic CLI equivalence does not establish whole-system or empirical equivalence.",
+      "Static import scans cannot prove behavior for all inputs.",
+      "Only reachable Git history was scanned.",
+      "Unspecified mechanisms require independent contracts and tests before implementation."
+    ]
+  },
+  "schema_version": "2.0",
+  "audit": "Directive 007 foundational verification",
   "mechanism_count": 130,
   "mechanism_maturity": {
-    "Specified": 97,
-    "Implemented": 2,
-    "Partially implemented": 6,
+    "Specified": 91,
+    "Implemented": 3,
+    "Partially implemented": 11,
     "Experimental": 21,
     "Conceptual": 4
   },
   "repository_fidelity": {
-    "implemented prerequisite only": 15,
-    "specification only": 95,
-    "complete implementation": 2,
-    "related independent implementation": 8,
-    "genuine partial implementation": 6,
+    "implemented prerequisite only": 13,
+    "specification only": 92,
+    "complete implementation": 3,
+    "genuine partial implementation": 11,
+    "related independent implementation": 7,
     "conceptual proposal": 4
   },
-  "contract_gaps": {
-    "configurable_parameters": 99,
-    "semantic_invariants": 48,
-    "edge_cases_and_failures": 99,
-    "complexity": 122,
-    "output_contract": 4
-  },
   "tests": {
-    "run": 23,
-    "ordinary_passed": 20,
-    "expected_failures_exposing_known_defects": 3,
+    "run": 36,
+    "ordinary_passed": 36,
+    "expected_failures_exposing_known_defects": 0,
     "unexpected_failures": 0
   },
   "synthetic_demos": {
     "run": 7,
     "equivalent_to_prior_synthetic_fixture": true,
-    "equivalence_scope": "CLI outputs on seven synthetic fixtures only."
+    "equivalence_scope": "Seven CLI fixtures, excluding newly added agent event fingerprints."
   },
   "packaging": {
-    "offline_wheels": 9,
-    "offline_source_distributions": 9,
+    "offline_wheels": 10,
     "isolated_install": true,
-    "installed_package_imports": 9,
-    "distribution_payloads_byte_matched": 88,
+    "installed_package_imports": 10,
     "copyright_notice_in_every_distribution": true
   },
   "dependencies": {
@@ -48,30 +116,12 @@
     "undeclared_internal_imports": 0,
     "external_project_needed_at_runtime_build_or_test": false
   },
-  "neutrality": {
-    "current_file_hits": 0,
-    "current_path_hits": 0,
-    "distribution_hits": 0,
-    "reachable_history_hits": 0,
-    "initial_local_root_hits_before_correction": 16,
-    "required_legal_attribution_occurrences": 21,
-    "ambiguous_terms_reviewed": [
-      "mathematical sign",
-      "geographic longitude",
-      "reporting and topic labels",
-      "provenance source labels"
-    ]
-  },
-  "known_defects": [
-    "Zero-strength support may pass claim eligibility.",
-    "Methodology parameters can mutate after profile construction.",
-    "Conflicting repeated event IDs are silently ignored."
-  ],
+  "known_defects": [],
   "limitations": [
-    "Passing tests includes three expected failures and does not establish all desired contracts.",
-    "Synthetic CLI equivalence does not establish whole-system or empirical equivalence.",
-    "Static import scans cannot prove behavior for all inputs.",
-    "Only reachable Git history was scanned.",
-    "Unspecified mechanisms require independent contracts and tests before implementation."
-  ]
+    "Synthetic fixtures do not establish empirical performance or complete historical equivalence.",
+    "Legacy agent states with prior event IDs lack replay fingerprints and require explicit migration.",
+    "REL-006 is a prerequisite-only mapping; pairwise relative-motion features remain unspecified in executable code.",
+    "Graph evidence coherence and population-normalized rule scores remain deferred."
+  ],
+  "directive_007_verification": "FOUNDATION_VERIFICATION.json"
 }

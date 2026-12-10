@@ -35,17 +35,17 @@ Related executable code is recorded separately from implementation of the target
 ## EVD-003 — Typed evidence intermediate representation
 
 - Purpose: Typed evidence intermediate representation
-- Inputs: Heterogeneous event records with method metadata.
-- Outputs: Canonical evidence records with stable IDs and provenance.
-- Operation: Normalize fields and generate stable identities.
-- Parameters: Unresolved.
+- Inputs: Explicit stable ID, claim ID, interval, provenance, value state, polarity, and separate optional magnitude, relevance, confidence.
+- Outputs: EvidenceRecord with deterministic JSON, full-record fingerprint and ID-independent content identity; reconciled stable-ID-sorted set; explicit adapter to Observation requiring a caller-supplied independence group.
+- Operation: Typed validation, canonical serialization, identical replay collapse, conflicting-ID rejection and declared supersession check.
+- Parameters: No inferred independence or statistical calibration; caller provides source relationships and independence group.
 - Invariants: Confidence and magnitude remain distinct; opposition is preserved.
-- Edge cases and failure: Unresolved.
-- Complexity: Not established.
-- Validation: Define duplicate, opposing, missing, and provenance-preservation tests.
-- Maturity: Specified
-- Repository fidelity: implemented prerequisite only
-- Unresolved fields: configurable_parameters, edge_cases_and_failures, complexity
+- Edge cases and failure: Missing/unavailable measures must be absent; zero is distinct from missing; unknown group prevents conversion to Observation; duplicate IDs with differing content fail.
+- Complexity: O(N log N) reconciliation sort plus payload hashing.
+- Validation: tests/test_foundations_007.py::CanonicalRecordTests.test_evidence_contract_and_explicit_independence.
+- Maturity: Partially implemented
+- Repository fidelity: genuine partial implementation; heterogeneous normalization and generated IDs remain adapter work
+- Unresolved fields: heterogeneous source adapters and identity assignment policy
 
 ## EVD-004 — Typed conflict detector
 
@@ -125,17 +125,17 @@ Related executable code is recorded separately from implementation of the target
 ## EVD-009 — Graph-based evidence deduplication
 
 - Purpose: Graph-based evidence deduplication
-- Inputs: Signals and typed anchor links.
-- Outputs: Coherence components and diverse methods.
-- Operation: Construct typed evidence edges and deduplicate support.
-- Parameters: Unresolved.
+- Inputs: DirectedGraph with explicit duplicate_of/shared_origin edges and evidence node IDs.
+- Outputs: Deterministic shared-origin components; graph retains direction, type and provenance.
+- Operation: Weak-connect only explicit shared-origin/duplicate edges over supplied evidence IDs.
+- Parameters: Edge type filter is fixed to two declared provenance relationships.
 - Invariants: Required edge direction and type survive transformation.; Confidence and magnitude remain distinct; opposition is preserved.
-- Edge cases and failure: Unresolved.
-- Complexity: Not established.
-- Validation: Define directedness, missing-node, cycle, and duplicate-edge tests.
-- Maturity: Specified
-- Repository fidelity: implemented prerequisite only
-- Unresolved fields: configurable_parameters, edge_cases_and_failures, complexity
+- Edge cases and failure: Missing evidence nodes and duplicate supplied IDs raise ValidationError. Correlation edges do not imply shared origin. Coherence scores, diverse-method counts and deduplicated support are not implemented.
+- Complexity: O(V+E) on supplied evidence nodes and graph edges, excluding graph construction.
+- Validation: tests/test_foundations_007.py::DirectedGraphTests.test_shared_origin_does_not_claim_independence.
+- Maturity: Partially implemented
+- Repository fidelity: genuine partial implementation limited to explicit shared-origin clustering
+- Unresolved fields: coherence scoring and evidence synthesis integration
 
 ## EVD-010 — Layered expert-system extension
 

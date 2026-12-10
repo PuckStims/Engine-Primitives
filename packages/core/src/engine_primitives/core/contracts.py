@@ -38,3 +38,26 @@ class MethodologyProfile:
         nonempty(self.version, "profile.version")
         if not isinstance(self.parameters, Mapping):
             raise ValidationError("profile.parameters must be a mapping")
+        from .codec import freeze_json
+        object.__setattr__(self, "parameters", freeze_json(self.parameters, "profile.parameters"))
+
+    @property
+    def identity(self) -> str:
+        """Computational rule identity, independent of package release version."""
+        return self.name + "@" + self.version
+
+    @property
+    def fingerprint(self) -> str:
+        from .codec import content_fingerprint
+        return content_fingerprint(self.to_dict())
+
+    def to_dict(self) -> dict[str, Any]:
+        from .codec import json_value
+        return {"name": self.name, "version": self.version,
+                "parameters": json_value(self.parameters)}
+
+    @classmethod
+    def from_dict(cls, data: Mapping[str, Any]) -> "MethodologyProfile":
+        if not isinstance(data, Mapping) or set(data) != {"name", "version", "parameters"}:
+            raise ValidationError("invalid methodology profile schema")
+        return cls(data["name"], data["version"], data["parameters"])

@@ -1,8 +1,8 @@
 # Engine Primitives: evidence
 
-Deterministic evidence selection with independence groups, separate support and opposition, and provenance.
+Canonical evidence records and deterministic evidence selection with independence groups, separate support and opposition, and provenance.
 
-Python 3.11+; standard-library runtime. Dependencies: Core.
+Python 3.11+; standard-library runtime. Dependencies: Core and Relations.
 
 This package is a research-stage computational component. See the project documentation for contracts and known limitations.
 

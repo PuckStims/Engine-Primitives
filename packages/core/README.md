@@ -1,6 +1,6 @@
 # Engine Primitives: core
 
-Typed contracts, validation, provenance, and methodology profiles.
+Typed contracts, validation, provenance, canonical event records, and immutable methodology profiles.
 
 Python 3.11+; standard-library runtime. Dependencies: None.
 

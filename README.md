@@ -32,3 +32,4 @@ See docs/API.md for exported functions, docs/ARCHITECTURE.md for package boundar
 The `mechanisms/` collection contains copyable standalone references and tests. `research/` holds provisional ideas and alternative directions. See docs/D008_RESULTS.md for the preservation checkpoint and docs/CONTRIBUTING_MECHANISMS.md for adding mechanisms from future projects without imposing a shared runtime.
 
 This is research-stage software. It has no empirical accuracy claim or production-readiness claim. Copyright (c) 2026 Ksisti-Puck LLC. All rights reserved. No open-source license has been granted; see docs/LICENSING.md.
+"# Engine-Primitives" 
